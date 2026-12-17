@@ -1,8 +1,8 @@
 # Which script produces which result
 
 All scripts read their inputs from `$ROWMETRICS_DATA` (default `./data`).
-CRDLD predictions are archived separately on Zenodo (`rowmetrics_crdld_predictions.zip`,
-DOI given in the paper); unzip it into `$ROWMETRICS_DATA`.
+CRDLD predictions are archived on Zenodo (`rowmetrics_crdld_predictions.zip`,
+https://doi.org/10.5281/zenodo.25328761); unzip it into `$ROWMETRICS_DATA`.
 
 | Paper item | Script | Output |
 | --- | --- | --- |

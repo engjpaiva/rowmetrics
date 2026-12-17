@@ -62,7 +62,7 @@ Scripts read their inputs from the folder given by the environment variable
 
 * `crdld/labels` — CRDLD LabelMe annotations (https://github.com/JunfengGaolab/CropRowDetection, de Silva et al., 2024)
 * `crdld_export2/`, `crdld_export3/`, `hough_tuned_f1/` — model predictions on the CRDLD test set
-  (archived separately on Zenodo because of their size; DOI in the paper)
+  (archived on Zenodo: https://doi.org/10.5281/zenodo.25328761)
 * `sorghum_export/` — included here as `data/sorghum_predictions`
 
 ```bash
