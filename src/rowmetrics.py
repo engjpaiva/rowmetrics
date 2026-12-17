@@ -205,11 +205,22 @@ def mean_lateral_dev(p: Row, g: Row, S: Spacing) -> float:
     return float((np.abs(p.x[ip] - g.x[ig]) / S.at(common)).mean())
 
 
-def match(pred: list[Row], ref: list[Row], S: Spacing, tau: float):
-    """Hungarian matching on lateral deviation; pairs with cost >= tau dropped."""
+def _overlap(p: Row, g: Row) -> float:
+    """Share of the reference row's image rows that the prediction also covers."""
+    common, _, _ = _aligned(p, g)
+    return len(common) / len(g) if len(g) else 0.0
+
+
+def match(pred: list[Row], ref: list[Row], S: Spacing, tau: float, min_overlap: float = 0.0):
+    """Hungarian matching on lateral deviation; pairs with cost >= tau dropped.
+
+    min_overlap: minimum share of the reference row's length that a prediction
+    must share with it to be matchable (0 = no requirement, the default).
+    """
     if not pred or not ref:
         return [], np.zeros((len(pred), len(ref)))
-    D = np.array([[mean_lateral_dev(p, g, S) for g in ref] for p in pred])
+    D = np.array([[mean_lateral_dev(p, g, S) if _overlap(p, g) >= min_overlap else np.inf
+                   for g in ref] for p in pred])
     ri, ci = linear_sum_assignment(np.where(D < tau, D, BIG))
     pairs = [(i, j) for i, j in zip(ri, ci) if D[i, j] < tau]
     return pairs, D
@@ -237,16 +248,17 @@ def _spans_fraction(p: Row, g: Row) -> float:
 
 
 def row_level_eval(pred: list[Row], ref: list[Row], s: float | None = None,
-                   tau: float = 0.25, min_frac: float = 0.10) -> dict:
+                   tau: float = 0.25, min_frac: float = 0.10, min_overlap: float = 0.0) -> dict:
     """All row-level metrics for one image.
 
     s:        reference row spacing in pixels; None = local spacing per image
               row from the reference (use for perspective images)
     tau:      match threshold, as a fraction of s
     min_frac: share of a row's length needed to count a touch (split/merge)
+    min_overlap: minimum shared length (fraction of the reference row) for a match
     """
     S = local_spacing(ref) if s is None else (s if isinstance(s, Spacing) else Spacing(s))
-    pairs, D = match(pred, ref, S, tau)
+    pairs, D = match(pred, ref, S, tau, min_overlap)
     tp = len(pairs)
     fp, fn = len(pred) - tp, len(ref) - tp
     prec = tp / (tp + fp) if tp + fp else 0.0
