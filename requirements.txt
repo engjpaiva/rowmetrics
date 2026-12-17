@@ -1,0 +1,7 @@
+numpy>=1.26
+scipy>=1.11
+pillow>=10.0
+# only for training and inference in the notebooks / Colab:
+# ultralytics==8.4.242
+# segmentation-models-pytorch
+# opencv-python

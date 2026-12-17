@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "rowmetrics: row-level evaluation of crop-row detectors"
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Paiva
+    given-names: João Pedro
+    affiliation: "Federal Fluminense University (UFF)"
+  - family-names: Scavarda
+    given-names: Annibal
+    affiliation: "Federal University of the State of Rio de Janeiro (UNIRIO)"

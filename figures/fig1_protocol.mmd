@@ -1,0 +1,25 @@
+flowchart LR
+  subgraph IN["Detector outputs"]
+    B["Bounding boxes"]
+    I["Instance masks"]
+    S["Semantic mask"]
+    P["Polylines"]
+  end
+  subgraph CONV["Conversion to rows"]
+    B --> BG["Single-linkage grouping<br/>of box centres"]
+    I --> IC["Per-instance centre<br/>and extent per image row"]
+    S --> ST["Scanline tracker<br/>(runs linked across image rows)"]
+    P --> PS["Sampling of the line<br/>at every image row"]
+  end
+  BG --> R["Row centrelines<br/>c(y), x_l(y), x_r(y)"]
+  IC --> R
+  ST --> R
+  PS --> R
+  REF["Reference rows"] --> SP["Local row spacing s(y)"]
+  R --> D["Cost d_ij: mean lateral deviation / s(y)<br/>(Eq. 1)"]
+  SP --> D
+  REF --> D
+  D --> H["One-to-one Hungarian matching<br/>accept if d_ij < τ"]
+  H --> M["Row-F1 (P, R) · CRDA · CLD<br/>coverage · split · merge · RCE"]
+  REF -. "converted to each representation" .-> C["Representation ceiling<br/>(perfect model)"]
+  C -.-> M

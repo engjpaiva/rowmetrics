@@ -1,0 +1,10 @@
+flowchart LR
+  PR["Predicted rows<br/>(any representation)"] --> PC["Central row: fitted line closest<br/>to the image centre at the bottom edge"]
+  GT["Reference rows"] --> GC["Central row of the reference<br/>(same rule)"]
+  PC --> F1["Straight line x = a + b·y"]
+  GC --> F2["Straight line x = a + b·y"]
+  F1 --> E["Heading error: |atan b_pred − atan b_ref| (°)<br/>Lateral error at the bottom edge / s"]
+  F2 --> E
+  E --> FL{"Lateral error > 0.5<br/>or no row?"}
+  FL -- yes --> FA["Failure: wrong or no row"]
+  FL -- no --> OK["Heading and lateral error<br/>enter the statistics"]

@@ -1,0 +1,85 @@
+# rowmetrics — row-level evaluation of crop-row detectors
+
+Code, results and figures for the manuscript *"When mAP misleads: row-level
+evaluation of crop-row detectors"* (J.P. Paiva, A. Scavarda; under review).
+
+The protocol converts any detector output — bounding boxes, instance masks,
+semantic masks or polylines — into row centrelines, normalises distances by
+the local row spacing s(y), matches predicted and reference rows one to one
+(Hungarian matching, tolerance τ = 0.25 · s) and reports:
+
+| Metric | Meaning |
+| --- | --- |
+| Row-F1 (precision, recall) | rows found, micro-averaged over the dataset |
+| CRDA | crop row detection accuracy (Vidović et al., 2016), σ = τ |
+| CLD | mean centreline deviation of matched rows, fraction of s |
+| Coverage | fraction of each reference row's length that is matched |
+| Split / merge | rows broken into several predictions / predictions spanning several rows |
+| RCE | row-count error |
+
+It also measures the **representation ceiling**: the score of the reference
+annotation itself converted into each representation.
+
+## Layout
+
+```
+src/rowmetrics.py            the protocol (conversion, local spacing, matching, metrics)
+tests/test_rowmetrics.py     10 synthetic unit tests
+scripts/eval_yolo_export.py  sorghum (UAV, YOLO boxes) evaluation
+scripts/crdld_to_yoloseg.py  CRDLD LabelMe polylines -> YOLO-seg dataset (label width option)
+scripts/eval_crdld.py        CRDLD evaluation for yoloseg | semantic | lines predictions
+scripts/analyze_crdld.py     method comparison, bootstrap CIs, Kendall tau
+scripts/tau_sensitivity.py   tolerance sensitivity
+scripts/nav_eval.py          downstream navigation-line validation
+scripts/crda_injection.py    false-row injection and fixed-N CRDA
+results/                     JSON results used in the paper
+figures/                     Figures 1-4 (Mermaid source, SVG, PNG)
+data/sorghum_predictions/    YOLO11s predictions and labels for the sorghum test/valid sets
+```
+
+## Quick start
+
+```bash
+pip install -r requirements.txt
+python tests/test_rowmetrics.py
+```
+
+```python
+import sys; sys.path.insert(0, "src")
+from rowmetrics import rows_from_boxes, rows_from_polylines, row_level_eval
+ref  = rows_from_polylines(reference_polylines, half_width=12)
+pred = rows_from_boxes(predicted_boxes, gap=0.5 * spacing)
+m = row_level_eval(pred, ref, tau=0.25)   # local spacing s(y) by default
+print(m["row_f1"], m["crda"], m["coverage"])
+```
+
+## Reproducing the paper
+
+Scripts read their inputs from the folder given by the environment variable
+`ROWMETRICS_DATA` (default `./data`):
+
+* `crdld/labels` — CRDLD LabelMe annotations (https://github.com/JunfengGaolab/CropRowDetection, de Silva et al., 2024)
+* `crdld_export2/`, `crdld_export3/`, `hough_tuned_f1/` — model predictions on the CRDLD test set
+  (archived separately on Zenodo because of their size; DOI in the paper)
+* `sorghum_export/` — included here as `data/sorghum_predictions`
+
+```bash
+export ROWMETRICS_DATA=/path/to/data
+python scripts/analyze_crdld.py
+python scripts/tau_sensitivity.py
+python scripts/nav_eval.py
+python scripts/crda_injection.py
+```
+
+Models were trained in Google Colab (T4) with Ultralytics 8.4.242 (seed 0,
+deterministic) and segmentation_models_pytorch; SAM 2.1 used the Ultralytics
+checkpoint `sam2.1_b.pt`.
+
+## Datasets
+
+* Sorghum crop-line detection dataset (Kaggle, G.F. Carvalho).
+* CRDLD v3 (de Silva et al., 2024), sugar beet and maize.
+
+## Licence
+
+MIT — see `LICENSE`. Please cite the paper and this repository (`CITATION.cff`).
