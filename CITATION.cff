@@ -3,6 +3,8 @@ message: "If you use this software, please cite it as below."
 title: "rowmetrics: row-level evaluation of crop-row detectors"
 version: 1.0.0
 license: MIT
+doi: 10.5281/zenodo.25312539
+repository-code: "https://github.com/engjpaiva/rowmetrics"
 authors:
   - family-names: Paiva
     given-names: João Pedro

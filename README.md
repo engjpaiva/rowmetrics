@@ -1,5 +1,7 @@
 # rowmetrics — row-level evaluation of crop-row detectors
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25312539.svg)](https://doi.org/10.5281/zenodo.25312539)
+
 Code, results and figures for the manuscript *"When mAP misleads: row-level
 evaluation of crop-row detectors"* (J.P. Paiva, A. Scavarda; under review).
 
@@ -82,4 +84,5 @@ checkpoint `sam2.1_b.pt`.
 
 ## Licence
 
-MIT — see `LICENSE`. Please cite the paper and this repository (`CITATION.cff`).
+MIT — see `LICENSE`. Please cite the paper and this software:
+Paiva, J.P., Scavarda, A., 2026. rowmetrics: row-level evaluation of crop-row detectors (v1.0). Zenodo. https://doi.org/10.5281/zenodo.25312539
