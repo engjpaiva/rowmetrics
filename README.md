@@ -85,4 +85,4 @@ checkpoint `sam2.1_b.pt`.
 ## Licence
 
 MIT — see `LICENSE`. Please cite the paper and this software:
-Paiva, J.P., Scavarda, A., 2026. rowmetrics: row-level evaluation of crop-row detectors (v1.0). Zenodo. https://doi.org/10.5281/zenodo.25312539
+Paiva, J.P., Scavarda, A., 2026. rowmetrics: row-level evaluation of crop-row detectors (v1.1). Zenodo. https://doi.org/10.5281/zenodo.25383128
