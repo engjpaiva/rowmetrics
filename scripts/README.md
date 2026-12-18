@@ -2,7 +2,7 @@
 
 All scripts read their inputs from `$ROWMETRICS_DATA` (default `./data`).
 CRDLD predictions are archived on Zenodo (`rowmetrics_crdld_predictions.zip`,
-https://doi.org/10.5281/zenodo.25328761); unzip it into `$ROWMETRICS_DATA`.
+https://doi.org/10.5281/zenodo.25389982, v2.0); unzip both archives of that record into `$ROWMETRICS_DATA`.
 
 | Paper item | Script | Output |
 | --- | --- | --- |
