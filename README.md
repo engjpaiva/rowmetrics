@@ -2,8 +2,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25312539.svg)](https://doi.org/10.5281/zenodo.25312539)
 
-Code, results and figures for the manuscript *"When mAP misleads: row-level
-evaluation of crop-row detectors"* (J.P. Paiva, A. Scavarda; under review).
+Code, results and figures for the manuscript *"Evaluating crop-row detectors for robot navigation:
+a representation-agnostic, row-level protocol"* (J.P. Paiva, A. Scavarda; under review).
 
 The protocol converts any detector output — bounding boxes, instance masks,
 semantic masks or polylines — into row centrelines, normalises distances by
@@ -33,9 +33,14 @@ scripts/eval_crdld.py        CRDLD evaluation for yoloseg | semantic | lines pre
 scripts/analyze_crdld.py     method comparison, bootstrap CIs, Kendall tau
 scripts/tau_sensitivity.py   tolerance sensitivity
 scripts/nav_eval.py          downstream navigation-line validation
-scripts/crda_injection.py    false-row injection and fixed-N CRDA
+scripts/crda_injection.py    false-row injection and fixed-N CRDA (Table 8, Fig. 3)
+scripts/nav_validity.py      equivalence, rank and pairwise agreement (Tables 10-11)
+scripts/nav_validity2.py     strict-failure McNemar tests, margin sensitivity, 7/10-model tau (Tables 10-11)
+scripts/nav_extra.py         box representation and representation ceilings (Tables 6, 7, 10)
+scripts/nav_sim.py           closed-loop pure-pursuit simulation (Table 12, Fig. 4)
+scripts/min_overlap_sensitivity.py  minimum-overlap sensitivity (Section 5.6)
 results/                     JSON results used in the paper
-figures/                     Figures 1-4 (Mermaid source, SVG, PNG)
+figures/                     Figures 1-4 and graphical abstract (Mermaid source, SVG, PNG)
 data/sorghum_predictions/    YOLO11s predictions and labels for the sorghum test/valid sets
 ```
 
@@ -71,6 +76,10 @@ python scripts/analyze_crdld.py
 python scripts/tau_sensitivity.py
 python scripts/nav_eval.py
 python scripts/crda_injection.py
+python scripts/nav_validity.py
+python scripts/nav_validity2.py
+python scripts/nav_extra.py
+python scripts/nav_sim.py
 ```
 
 Models were trained in Google Colab (T4) with Ultralytics 8.4.242 (seed 0,
