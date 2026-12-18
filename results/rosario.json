@@ -1,0 +1,340 @@
+{
+ "spacing_px": {
+  "03": 121.68676551848517,
+  "04": 112.54392379590175
+ },
+ "protocol_line": {
+  "YOLO11s-seg w24": {
+   "availability_pct": 99.6694214876033,
+   "switches_per_100m": 28.61908299208046,
+   "switches": 72,
+   "jitter_deg_median": 0.813594268734037,
+   "tracking_r": 0.06864838420042155,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  },
+  "YOLO11n-seg w24": {
+   "availability_pct": 100.0,
+   "switches_per_100m": 20.669337716502554,
+   "switches": 52,
+   "jitter_deg_median": 0.7667684027251429,
+   "tracking_r": 0.10264172920737566,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  },
+  "YOLO11s-seg w48": {
+   "availability_pct": 100.0,
+   "switches_per_100m": 37.36380279521616,
+   "switches": 94,
+   "jitter_deg_median": 1.2432556211764063,
+   "tracking_r": 0.03367742380060022,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  },
+  "YOLO11s-seg w12": {
+   "availability_pct": 99.58677685950413,
+   "switches_per_100m": 36.56882826765837,
+   "switches": 92,
+   "jitter_deg_median": 0.7088487711108749,
+   "tracking_r": 0.03522402621521864,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  },
+  "YOLO11s-seg w12 e100": {
+   "availability_pct": 96.8595041322314,
+   "switches_per_100m": 38.15877732277394,
+   "switches": 96,
+   "jitter_deg_median": 0.6997881815972402,
+   "tracking_r": -0.0400456044827402,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  },
+  "YOLO11s-seg w48 e100": {
+   "availability_pct": 100.0,
+   "switches_per_100m": 27.426621200743774,
+   "switches": 69,
+   "jitter_deg_median": 1.431305783464314,
+   "tracking_r": 0.035054362196121736,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  },
+  "U-Net": {
+   "availability_pct": 82.31404958677686,
+   "switches_per_100m": 63.99544946840214,
+   "switches": 161,
+   "jitter_deg_median": 2.482793789387175,
+   "tracking_r": -0.0170652496214259,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  },
+  "SAM-2 box": {
+   "availability_pct": 99.6694214876033,
+   "switches_per_100m": 44.916060807015164,
+   "switches": 113,
+   "jitter_deg_median": 1.7019707472515497,
+   "tracking_r": 0.11820800418568855,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  },
+  "SAM-2 pts": {
+   "availability_pct": 99.6694214876033,
+   "switches_per_100m": 59.225602303055396,
+   "switches": 149,
+   "jitter_deg_median": 0.9960455271458999,
+   "tracking_r": 0.08672193391633652,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  },
+  "SAM-2 neg": {
+   "availability_pct": 99.6694214876033,
+   "switches_per_100m": 88.24217255891475,
+   "switches": 222,
+   "jitter_deg_median": 3.4119764688308827,
+   "tracking_r": 0.1252124517115347,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  }
+ },
+ "independent_line": {
+  "YOLO11s-seg w24": {
+   "availability_pct": 99.6694214876033,
+   "switches_per_100m": 29.811544783417144,
+   "switches": 75,
+   "jitter_deg_median": 0.9045557597399059,
+   "tracking_r": 0.06926962610558657,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  },
+  "YOLO11n-seg w24": {
+   "availability_pct": 100.0,
+   "switches_per_100m": 21.86179950783924,
+   "switches": 55,
+   "jitter_deg_median": 0.8198405645216833,
+   "tracking_r": 0.09087821494631171,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  },
+  "YOLO11s-seg w48": {
+   "availability_pct": 100.0,
+   "switches_per_100m": 35.37636647632168,
+   "switches": 89,
+   "jitter_deg_median": 1.4832372545714743,
+   "tracking_r": 0.03204641097311873,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  },
+  "YOLO11s-seg w12": {
+   "availability_pct": 99.17355371900827,
+   "switches_per_100m": 36.96631553143726,
+   "switches": 93,
+   "jitter_deg_median": 0.7964976614038743,
+   "tracking_r": 0.04126654611110152,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  },
+  "YOLO11s-seg w12 e100": {
+   "availability_pct": 95.53719008264463,
+   "switches_per_100m": 33.786417421206096,
+   "switches": 85,
+   "jitter_deg_median": 0.7555568684550327,
+   "tracking_r": -0.06573702941633545,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  },
+  "YOLO11s-seg w48 e100": {
+   "availability_pct": 100.0,
+   "switches_per_100m": 30.20903204719604,
+   "switches": 76,
+   "jitter_deg_median": 1.4297933985304816,
+   "tracking_r": 0.03819138416541206,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  },
+  "U-Net": {
+   "availability_pct": 86.52892561983471,
+   "switches_per_100m": 98.57684141716602,
+   "switches": 248,
+   "jitter_deg_median": 4.1336795229450765,
+   "tracking_r": 0.018135848840245022,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  },
+  "SAM-2 box": {
+   "availability_pct": 99.6694214876033,
+   "switches_per_100m": 47.30098438968854,
+   "switches": 119,
+   "jitter_deg_median": 1.9640077468138766,
+   "tracking_r": 0.11664609754917414,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  },
+  "SAM-2 pts": {
+   "availability_pct": 99.6694214876033,
+   "switches_per_100m": 59.225602303055396,
+   "switches": 149,
+   "jitter_deg_median": 1.210086079749141,
+   "tracking_r": 0.08599966441155585,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  },
+  "SAM-2 neg": {
+   "availability_pct": 99.6694214876033,
+   "switches_per_100m": 91.02458340536703,
+   "switches": 229,
+   "jitter_deg_median": 4.269137390304257,
+   "tracking_r": 0.12067713243448928,
+   "frames": 1210,
+   "metres": 251.58038788288223
+  }
+ },
+ "rank": {
+  "protocol_line": {
+   "availability_pct": {
+    "Row-F1": {
+     "tau": -0.1987615979999813,
+     "p": 0.45103589747961725
+    },
+    "CRDA": {
+     "tau": 0.14907119849998599,
+     "p": 0.5718922635979182
+    },
+    "Coverage": {
+     "tau": 0.1987615979999813,
+     "p": 0.45103589747961725
+    },
+    "Pixel IoU": {
+     "tau": 0.0,
+     "p": 1.0
+    }
+   },
+   "switches_per_100m": {
+    "Row-F1": {
+     "tau": 0.1111111111111111,
+     "p": 0.7274895282186948
+    },
+    "CRDA": {
+     "tau": 0.6,
+     "p": 0.016666115520282188
+    },
+    "Coverage": {
+     "tau": 0.6444444444444444,
+     "p": 0.009148478835978836
+    },
+    "Pixel IoU": {
+     "tau": 0.5111111111111111,
+     "p": 0.04662257495590829
+    }
+   },
+   "jitter_deg_median": {
+    "Row-F1": {
+     "tau": 0.06666666666666667,
+     "p": 0.8618005952380953
+    },
+    "CRDA": {
+     "tau": 0.28888888888888886,
+     "p": 0.2912483465608466
+    },
+    "Coverage": {
+     "tau": 0.3333333333333333,
+     "p": 0.21637345679012346
+    },
+    "Pixel IoU": {
+     "tau": 0.1111111111111111,
+     "p": 0.7274895282186948
+    }
+   },
+   "tracking_r": {
+    "Row-F1": {
+     "tau": -0.5555555555555555,
+     "p": 0.02860945767195767
+    },
+    "CRDA": {
+     "tau": -0.24444444444444444,
+     "p": 0.38071979717813054
+    },
+    "Coverage": {
+     "tau": -0.28888888888888886,
+     "p": 0.2912483465608466
+    },
+    "Pixel IoU": {
+     "tau": -0.3333333333333333,
+     "p": 0.21637345679012346
+    }
+   }
+  },
+  "independent_line": {
+   "availability_pct": {
+    "Row-F1": {
+     "tau": -0.1987615979999813,
+     "p": 0.45103589747961725
+    },
+    "CRDA": {
+     "tau": 0.14907119849998599,
+     "p": 0.5718922635979182
+    },
+    "Coverage": {
+     "tau": 0.1987615979999813,
+     "p": 0.45103589747961725
+    },
+    "Pixel IoU": {
+     "tau": 0.0,
+     "p": 1.0
+    }
+   },
+   "switches_per_100m": {
+    "Row-F1": {
+     "tau": 0.24444444444444444,
+     "p": 0.38071979717813054
+    },
+    "CRDA": {
+     "tau": 0.6444444444444444,
+     "p": 0.009148478835978836
+    },
+    "Coverage": {
+     "tau": 0.6888888888888888,
+     "p": 0.00468694885361552
+    },
+    "Pixel IoU": {
+     "tau": 0.5555555555555555,
+     "p": 0.02860945767195767
+    }
+   },
+   "jitter_deg_median": {
+    "Row-F1": {
+     "tau": 0.1111111111111111,
+     "p": 0.7274895282186948
+    },
+    "CRDA": {
+     "tau": 0.24444444444444444,
+     "p": 0.38071979717813054
+    },
+    "Coverage": {
+     "tau": 0.28888888888888886,
+     "p": 0.2912483465608466
+    },
+    "Pixel IoU": {
+     "tau": 0.15555555555555553,
+     "p": 0.6006536596119929
+    }
+   },
+   "tracking_r": {
+    "Row-F1": {
+     "tau": -0.5555555555555555,
+     "p": 0.02860945767195767
+    },
+    "CRDA": {
+     "tau": -0.24444444444444444,
+     "p": 0.38071979717813054
+    },
+    "Coverage": {
+     "tau": -0.28888888888888886,
+     "p": 0.2912483465608466
+    },
+    "Pixel IoU": {
+     "tau": -0.3333333333333333,
+     "p": 0.21637345679012346
+    }
+   }
+  }
+ }
+}

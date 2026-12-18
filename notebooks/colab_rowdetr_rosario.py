@@ -234,7 +234,8 @@ for s in ['03', '04']:
         --data /content/crdld_rowdetr --work {WORK} --ckpt "{ckpts[-1]}" --images {tmp} --out {P}/rowdetr/seq{s}
 
 # %% B8. Save everything for the analysis: predictions, frame list, ground truth, calibration
-import json
+import json, shutil, os
+R, P = '/content/rosario', '/content/pred_rosario'
 json.dump({s: [os.path.basename(p) for p in FR[s]] for s in FR}, open(f'{P}/frames.json', 'w'))
 for s in ['03', '04']:
     for f in [f'sequence{s}_gt.txt', f'calibration{s}.yaml']:

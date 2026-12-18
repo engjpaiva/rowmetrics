@@ -41,6 +41,8 @@ scripts/nav_sim.py           closed-loop pure-pursuit simulation (Table 12, Fig.
 scripts/nav_validity3.py     failure-rate intervals, full equivalence rule, Table 11 ranks and pairs, simulation variants
 scripts/nav_independent.py   navigation line fitted without the protocol (Section 5.9, Table 13)
 scripts/perimage_corr.py     within-model per-image correlations and mAP ranks (Section 5.7)
+scripts/rosario_eval.py      detectors on real robot sequences, Rosario dataset (Section 5.10, Table 14)
+scripts/crdld_to_rowdetr.py, scripts/rowdetr_crdld.py   RowDetr on CRDLD (training and prediction)
 scripts/min_overlap_sensitivity.py  minimum-overlap sensitivity (Section 5.6)
 results/                     JSON results used in the paper
 figures/                     Figures 1-4 and graphical abstract (Mermaid source, SVG, PNG)
@@ -86,6 +88,7 @@ python scripts/nav_sim.py
 python scripts/nav_validity3.py
 python scripts/nav_independent.py
 python scripts/perimage_corr.py
+python scripts/rosario_eval.py
 ```
 
 Models were trained in Google Colab (T4) with Ultralytics 8.4.242 (100-epoch retrains: 8.4.244; seed 0,
