@@ -1,0 +1,27 @@
+{
+ "own_width_pixel_iou": {
+  "w12": 0.33456445218614633,
+  "w48": 0.6599323581702422,
+  "w12 e100": 0.3378608452310455,
+  "w48 e100": 0.6708758909384095,
+  "w24": 0.5146483709828915
+ },
+ "colab_reported": {
+  "mAP50_own_width_test": {
+   "w12 e100": {
+    "box": 0.977,
+    "mask": 0.123
+   },
+   "w48 e100": {
+    "box": 0.984,
+    "mask": 0.8
+   }
+  },
+  "sam2_negative_prompts": {
+   "rows_prompted": 2215,
+   "empty_masks": 818,
+   "empty_pct": 36.9
+  }
+ },
+ "note": "colab_reported values were printed by notebooks/colab_new_experiments (Ultralytics val on own-width test labels; SAM 2 empty-mask count)"
+}
