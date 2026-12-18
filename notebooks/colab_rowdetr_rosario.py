@@ -71,6 +71,7 @@ print('saved', f'{OUT}/preds_rowdetr.zip')
 # 15 Hz left camera).
 
 # %% B1. Download sequences 03 and 04 with ground truth and calibration
+import os, shutil
 BASE = 'http://fs01.cifasis-conicet.gov.ar:90/~robot_desmalezador/robot'
 R = '/content/rosario'
 os.makedirs(R, exist_ok=True)
