@@ -105,12 +105,7 @@ def navq(models, key):
 
 spec = importlib.util.spec_from_file_location("nav_sim", os.path.join(HERE, "nav_sim.py"))
 sim_mod = importlib.util.module_from_spec(spec)
-_dump = json.dump
-json.dump = lambda *a, **k: None          # import nav_sim without overwriting its results file
-import contextlib, io
-with contextlib.redirect_stdout(io.StringIO()):
-    spec.loader.exec_module(sim_mod)
-json.dump = _dump
+spec.loader.exec_module(sim_mod)          # nav_sim writes its results file only when run as a script
 sim_base = sim_mod.out
 
 outcomes = {

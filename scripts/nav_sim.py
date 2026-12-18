@@ -78,11 +78,12 @@ for m in METHODS:
     if m not in err:
         continue
     out[m] = {"independent": simulate(m, 1), "held_1s": simulate(m, 10)}
-json.dump({"assumptions": dict(s_m=S, speed_mps=V, rate_hz=1 / DT, lookahead_m=LD, max_yaw_rate=WMAX,
-                               runs=RUNS, length_m=LENGTH), "results": out},
-          open(os.path.join(RES, "nav_sim.json"), "w"), indent=1)
-print(f"{'method':24s} | independent: RMS cm  p95  dep/100m  runs% | held 1 s: RMS cm  p95  dep/100m  runs%")
-for m, r in out.items():
-    a, b = r["independent"], r["held_1s"]
-    print(f"{m:24s} | {a['rms_cm']:6.2f} {a['p95_cm']:6.2f} {a['departures_per_100m']:7.2f} {a['runs_with_departure_pct']:5.1f}"
-          f" | {b['rms_cm']:6.2f} {b['p95_cm']:6.2f} {b['departures_per_100m']:7.2f} {b['runs_with_departure_pct']:5.1f}")
+if __name__ == "__main__":
+    json.dump({"assumptions": dict(s_m=S, speed_mps=V, rate_hz=1 / DT, lookahead_m=LD, max_yaw_rate=WMAX,
+                                   runs=RUNS, length_m=LENGTH), "results": out},
+              open(os.path.join(RES, "nav_sim.json"), "w"), indent=1)
+    print(f"{'method':24s} | independent: RMS cm  p95  dep/100m  runs% | held 1 s: RMS cm  p95  dep/100m  runs%")
+    for m, r in out.items():
+        a, b = r["independent"], r["held_1s"]
+        print(f"{m:24s} | {a['rms_cm']:6.2f} {a['p95_cm']:6.2f} {a['departures_per_100m']:7.2f} {a['runs_with_departure_pct']:5.1f}"
+              f" | {b['rms_cm']:6.2f} {b['p95_cm']:6.2f} {b['departures_per_100m']:7.2f} {b['runs_with_departure_pct']:5.1f}")

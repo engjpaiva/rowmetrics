@@ -1,0 +1,223 @@
+{
+ "assumptions": {
+  "s_m": 0.5,
+  "speed_mps": 1.0,
+  "rate_hz": 10.0,
+  "lookahead_m": 1.0,
+  "max_yaw_rate": 1.0,
+  "runs": 200,
+  "length_m": 100.0
+ },
+ "results": {
+  "YOLO11s-seg w24": {
+   "independent": {
+    "rms_cm": 0.7901880831706719,
+    "p95_cm": 1.5657941304609162,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   },
+   "held_1s": {
+    "rms_cm": 2.349536834371574,
+    "p95_cm": 4.992859653152296,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   }
+  },
+  "YOLO11n-seg w24": {
+   "independent": {
+    "rms_cm": 0.7922815463579015,
+    "p95_cm": 1.5805088694482308,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   },
+   "held_1s": {
+    "rms_cm": 2.315860996878938,
+    "p95_cm": 4.863393444512918,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   }
+  },
+  "YOLO11s-seg w48": {
+   "independent": {
+    "rms_cm": 0.8239974433976721,
+    "p95_cm": 1.6338138489900216,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   },
+   "held_1s": {
+    "rms_cm": 2.430583611167163,
+    "p95_cm": 5.094855277548406,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   }
+  },
+  "YOLO11s-seg w12": {
+   "independent": {
+    "rms_cm": 1.033728310436228,
+    "p95_cm": 2.1493400932030746,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   },
+   "held_1s": {
+    "rms_cm": 4.0492548553464625,
+    "p95_cm": 5.086116120584439,
+    "departures_per_100m": 0.15,
+    "runs_with_departure_pct": 15.0
+   }
+  },
+  "U-Net": {
+   "independent": {
+    "rms_cm": 0.9335773593704904,
+    "p95_cm": 1.8487184337355411,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   },
+   "held_1s": {
+    "rms_cm": 2.7629358717260053,
+    "p95_cm": 5.702706257152105,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   }
+  },
+  "YOLO11s-seg w12 e100": {
+   "independent": {
+    "rms_cm": 0.9634697761417801,
+    "p95_cm": 1.8871155988549806,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   },
+   "held_1s": {
+    "rms_cm": 3.7474878502896685,
+    "p95_cm": 5.184071523551153,
+    "departures_per_100m": 0.105,
+    "runs_with_departure_pct": 10.0
+   }
+  },
+  "YOLO11s-seg w48 e100": {
+   "independent": {
+    "rms_cm": 0.7843822313697772,
+    "p95_cm": 1.557246760711414,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   },
+   "held_1s": {
+    "rms_cm": 2.3207816908161147,
+    "p95_cm": 4.901904807891616,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   }
+  },
+  "SAM-2 box": {
+   "independent": {
+    "rms_cm": 3.6450997212055594,
+    "p95_cm": 7.311451459214903,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   },
+   "held_1s": {
+    "rms_cm": 15.128204896177344,
+    "p95_cm": 36.93417319001813,
+    "departures_per_100m": 5.065,
+    "runs_with_departure_pct": 100.0
+   }
+  },
+  "SAM-2 pts": {
+   "independent": {
+    "rms_cm": 4.208204227380551,
+    "p95_cm": 8.340196209939323,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   },
+   "held_1s": {
+    "rms_cm": 13.488290777314113,
+    "p95_cm": 29.38691857126946,
+    "departures_per_100m": 6.275,
+    "runs_with_departure_pct": 99.5
+   }
+  },
+  "SAM-2 neg": {
+   "independent": {
+    "rms_cm": 6.095464844075684,
+    "p95_cm": 12.188481966569064,
+    "departures_per_100m": 0.08,
+    "runs_with_departure_pct": 8.0
+   },
+   "held_1s": {
+    "rms_cm": 27.55315052660365,
+    "p95_cm": 62.171856231375266,
+    "departures_per_100m": 10.695,
+    "runs_with_departure_pct": 100.0
+   }
+  },
+  "ExG+Hough (tuned)": {
+   "independent": {
+    "rms_cm": 21.13427453810269,
+    "p95_cm": 42.829491582592624,
+    "departures_per_100m": 13.345,
+    "runs_with_departure_pct": 100.0
+   },
+   "held_1s": {
+    "rms_cm": 52.09555628979816,
+    "p95_cm": 97.07081499740526,
+    "departures_per_100m": 23.34,
+    "runs_with_departure_pct": 100.0
+   }
+  },
+  "YOLO11s-seg w24 boxes": {
+   "independent": {
+    "rms_cm": 2.860750476658292,
+    "p95_cm": 5.64591274881876,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   },
+   "held_1s": {
+    "rms_cm": 8.62718777038214,
+    "p95_cm": 17.23718437017064,
+    "departures_per_100m": 1.315,
+    "runs_with_departure_pct": 71.0
+   }
+  },
+  "Ceiling instance 24 px": {
+   "independent": {
+    "rms_cm": 0.057539274937983734,
+    "p95_cm": 0.11631617672377789,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   },
+   "held_1s": {
+    "rms_cm": 0.17380671676631504,
+    "p95_cm": 0.4008104640517138,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   }
+  },
+  "Ceiling semantic 24 px": {
+   "independent": {
+    "rms_cm": 0.12828986619698537,
+    "p95_cm": 0.26205172531107135,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   },
+   "held_1s": {
+    "rms_cm": 0.3874658140213548,
+    "p95_cm": 0.866649304626486,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   }
+  },
+  "Ceiling boxes": {
+   "independent": {
+    "rms_cm": 2.867281695596696,
+    "p95_cm": 5.650851132700529,
+    "departures_per_100m": 0.0,
+    "runs_with_departure_pct": 0.0
+   },
+   "held_1s": {
+    "rms_cm": 8.63808155015571,
+    "p95_cm": 17.321540411505282,
+    "departures_per_100m": 1.3,
+    "runs_with_departure_pct": 71.5
+   }
+  }
+ }
+}
