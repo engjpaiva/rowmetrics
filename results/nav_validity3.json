@@ -1,0 +1,1225 @@
+{
+ "vs_w24": {
+  "YOLO11n-seg w24": {
+   "heading": [
+    -0.08333132004673911,
+    -0.17403383727895377,
+    0.008507583937262943
+   ],
+   "lateral": [
+    -0.0008304352954148981,
+    -0.002509971023365339,
+    0.0007879870321580085
+   ],
+   "strict_fail": [
+    0.01,
+    -0.004,
+    0.024
+   ],
+   "mcnemar_p": 0.266845703125,
+   "equivalent": true
+  },
+  "YOLO11s-seg w48": {
+   "heading": [
+    0.06594476315198942,
+    -0.005318379989100497,
+    0.13733976189608277
+   ],
+   "lateral": [
+    0.0010338498034621806,
+    -0.000193586143783875,
+    0.0022443357911893615
+   ],
+   "strict_fail": [
+    0.002,
+    -0.008,
+    0.012
+   ],
+   "mcnemar_p": 1.0,
+   "equivalent": true
+  },
+  "YOLO11s-seg w12": {
+   "heading": [
+    -0.06237040153928704,
+    -0.14992675108115563,
+    0.027269226198543942
+   ],
+   "lateral": [
+    -0.00035845929202834697,
+    -0.0018089327915371699,
+    0.0011791599908476623
+   ],
+   "strict_fail": [
+    0.006,
+    -0.008,
+    0.02
+   ],
+   "mcnemar_p": 0.5810546875,
+   "equivalent": true
+  },
+  "U-Net": {
+   "heading": [
+    0.1384313491394026,
+    0.03404731247166164,
+    0.24273604253906564
+   ],
+   "lateral": [
+    0.0022072652330916015,
+    0.00044684290142097446,
+    0.0038778971310640628
+   ],
+   "strict_fail": [
+    0.026,
+    0.008,
+    0.044
+   ],
+   "mcnemar_p": 0.007197380065917969,
+   "equivalent": false
+  },
+  "SAM-2 box": {
+   "heading": [
+    1.6895101561441241,
+    1.4154797718568954,
+    1.9741625956788622
+   ],
+   "lateral": [
+    0.020524231111467763,
+    0.016423069831348128,
+    0.02488229556180812
+   ],
+   "strict_fail": [
+    0.274,
+    0.234,
+    0.314
+   ],
+   "mcnemar_p": 8.743887177942738e-38,
+   "equivalent": false
+  },
+  "SAM-2 pts": {
+   "heading": [
+    5.2600879987412315,
+    4.501727506378076,
+    6.073749753548756
+   ],
+   "lateral": [
+    0.0645700980899825,
+    0.05564889496937636,
+    0.07375733442465789
+   ],
+   "strict_fail": [
+    0.404,
+    0.362,
+    0.448
+   ],
+   "mcnemar_p": 4.146472867329852e-58,
+   "equivalent": false
+  },
+  "YOLO11s-seg w12 e100": {
+   "heading": [
+    -0.043087619492127804,
+    -0.12641987709569308,
+    0.036169279466258863
+   ],
+   "lateral": [
+    -0.0008698927349227322,
+    -0.0021988975633786094,
+    0.000406172629350436
+   ],
+   "strict_fail": [
+    -0.002,
+    -0.016,
+    0.012
+   ],
+   "mcnemar_p": 1.0,
+   "equivalent": true
+  },
+  "YOLO11s-seg w48 e100": {
+   "heading": [
+    -0.010719569700508165,
+    -0.08344640959284352,
+    0.05933500201059168
+   ],
+   "lateral": [
+    -0.00014009813776671873,
+    -0.0014146500155705452,
+    0.0010362927915288326
+   ],
+   "strict_fail": [
+    -0.006,
+    -0.018,
+    0.006
+   ],
+   "mcnemar_p": 0.5078125,
+   "equivalent": true
+  },
+  "SAM-2 neg": {
+   "heading": [
+    4.3862517677759945,
+    3.705298432594504,
+    5.071152302263131
+   ],
+   "lateral": [
+    0.05735265116086328,
+    0.04629874788101169,
+    0.06912449980732382
+   ],
+   "strict_fail": [
+    0.514,
+    0.466,
+    0.556
+   ],
+   "mcnemar_p": 5.613509560811389e-76,
+   "equivalent": false
+  }
+ },
+ "rank": {
+  "eq6": {
+   "heading": {
+    "Row-F1": {
+     "tau": -0.4666666666666666,
+     "p": 0.2722222222222222
+    },
+    "CRDA": {
+     "tau": -0.2,
+     "p": 0.7194444444444444
+    },
+    "Coverage": {
+     "tau": -0.2,
+     "p": 0.7194444444444444
+    },
+    "Pixel IoU": {
+     "tau": -0.06666666666666665,
+     "p": 1.0
+    }
+   },
+   "lateral": {
+    "Row-F1": {
+     "tau": 0.06666666666666665,
+     "p": 1.0
+    },
+    "CRDA": {
+     "tau": 0.3333333333333333,
+     "p": 0.46944444444444444
+    },
+    "Coverage": {
+     "tau": 0.3333333333333333,
+     "p": 0.46944444444444444
+    },
+    "Pixel IoU": {
+     "tau": 0.4666666666666666,
+     "p": 0.2722222222222222
+    }
+   },
+   "strict_failure": {
+    "Row-F1": {
+     "tau": 0.4666666666666666,
+     "p": 0.2722222222222222
+    },
+    "CRDA": {
+     "tau": -0.06666666666666665,
+     "p": 1.0
+    },
+    "Coverage": {
+     "tau": -0.06666666666666665,
+     "p": 1.0
+    },
+    "Pixel IoU": {
+     "tau": 0.06666666666666665,
+     "p": 1.0
+    }
+   },
+   "sim_held_rms": {
+    "Row-F1": {
+     "tau": 0.06666666666666665,
+     "p": 1.0
+    },
+    "CRDA": {
+     "tau": 0.6,
+     "p": 0.1361111111111111
+    },
+    "Coverage": {
+     "tau": 0.6,
+     "p": 0.1361111111111111
+    },
+    "Pixel IoU": {
+     "tau": 0.7333333333333333,
+     "p": 0.05555555555555555
+    }
+   },
+   "sim_indep_rms": {
+    "Row-F1": {
+     "tau": 0.3333333333333333,
+     "p": 0.46944444444444444
+    },
+    "CRDA": {
+     "tau": 0.6,
+     "p": 0.1361111111111111
+    },
+    "Coverage": {
+     "tau": 0.6,
+     "p": 0.1361111111111111
+    },
+    "Pixel IoU": {
+     "tau": 0.7333333333333333,
+     "p": 0.05555555555555555
+    }
+   }
+  },
+  "7": {
+   "heading": {
+    "Row-F1": {
+     "tau": 0.14285714285714288,
+     "p": 0.7726190476190476
+    },
+    "CRDA": {
+     "tau": 0.6190476190476191,
+     "p": 0.06904761904761905
+    },
+    "Coverage": {
+     "tau": 0.6190476190476191,
+     "p": 0.06904761904761905
+    },
+    "Pixel IoU": {
+     "tau": 0.4285714285714286,
+     "p": 0.2388888888888889
+    }
+   },
+   "lateral": {
+    "Row-F1": {
+     "tau": 0.23809523809523814,
+     "p": 0.5619047619047619
+    },
+    "CRDA": {
+     "tau": 0.7142857142857143,
+     "p": 0.03015873015873016
+    },
+    "Coverage": {
+     "tau": 0.7142857142857143,
+     "p": 0.03015873015873016
+    },
+    "Pixel IoU": {
+     "tau": 0.5238095238095238,
+     "p": 0.1361111111111111
+    }
+   },
+   "strict_failure": {
+    "Row-F1": {
+     "tau": 0.4285714285714286,
+     "p": 0.2388888888888889
+    },
+    "CRDA": {
+     "tau": 0.7142857142857143,
+     "p": 0.03015873015873016
+    },
+    "Coverage": {
+     "tau": 0.7142857142857143,
+     "p": 0.03015873015873016
+    },
+    "Pixel IoU": {
+     "tau": 0.5238095238095238,
+     "p": 0.1361111111111111
+    }
+   },
+   "sim_held_rms": {
+    "Row-F1": {
+     "tau": 0.5238095238095238,
+     "p": 0.1361111111111111
+    },
+    "CRDA": {
+     "tau": 0.8095238095238096,
+     "p": 0.010714285714285714
+    },
+    "Coverage": {
+     "tau": 0.8095238095238096,
+     "p": 0.010714285714285714
+    },
+    "Pixel IoU": {
+     "tau": 0.6190476190476191,
+     "p": 0.06904761904761905
+    }
+   },
+   "sim_indep_rms": {
+    "Row-F1": {
+     "tau": 0.5238095238095238,
+     "p": 0.1361111111111111
+    },
+    "CRDA": {
+     "tau": 1.0,
+     "p": 0.0003968253968253968
+    },
+    "Coverage": {
+     "tau": 1.0,
+     "p": 0.0003968253968253968
+    },
+    "Pixel IoU": {
+     "tau": 0.8095238095238096,
+     "p": 0.010714285714285714
+    }
+   }
+  },
+  "10": {
+   "heading": {
+    "Row-F1": {
+     "tau": 0.15555555555555553,
+     "p": 0.6006536596119929
+    },
+    "CRDA": {
+     "tau": 0.4666666666666666,
+     "p": 0.07255015432098766
+    },
+    "Coverage": {
+     "tau": 0.5111111111111111,
+     "p": 0.04662257495590829
+    },
+    "Pixel IoU": {
+     "tau": 0.37777777777777777,
+     "p": 0.1557418430335097
+    }
+   },
+   "lateral": {
+    "Row-F1": {
+     "tau": 0.3333333333333333,
+     "p": 0.21637345679012346
+    },
+    "CRDA": {
+     "tau": 0.6444444444444444,
+     "p": 0.009148478835978836
+    },
+    "Coverage": {
+     "tau": 0.6888888888888888,
+     "p": 0.00468694885361552
+    },
+    "Pixel IoU": {
+     "tau": 0.5555555555555555,
+     "p": 0.02860945767195767
+    }
+   },
+   "strict_failure": {
+    "Row-F1": {
+     "tau": 0.4222222222222222,
+     "p": 0.10831349206349207
+    },
+    "CRDA": {
+     "tau": 0.5555555555555555,
+     "p": 0.02860945767195767
+    },
+    "Coverage": {
+     "tau": 0.6,
+     "p": 0.016666115520282188
+    },
+    "Pixel IoU": {
+     "tau": 0.4666666666666666,
+     "p": 0.07255015432098766
+    }
+   },
+   "sim_held_rms": {
+    "Row-F1": {
+     "tau": 0.4222222222222222,
+     "p": 0.10831349206349207
+    },
+    "CRDA": {
+     "tau": 0.8222222222222221,
+     "p": 0.0003576940035273369
+    },
+    "Coverage": {
+     "tau": 0.7777777777777777,
+     "p": 0.0009463183421516755
+    },
+    "Pixel IoU": {
+     "tau": 0.7333333333333333,
+     "p": 0.002212852733686067
+    }
+   },
+   "sim_indep_rms": {
+    "Row-F1": {
+     "tau": 0.4666666666666666,
+     "p": 0.07255015432098766
+    },
+    "CRDA": {
+     "tau": 0.8666666666666666,
+     "p": 0.00011518959435626102
+    },
+    "Coverage": {
+     "tau": 0.8222222222222221,
+     "p": 0.0003576940035273369
+    },
+    "Pixel IoU": {
+     "tau": 0.7777777777777777,
+     "p": 0.0009463183421516755
+    }
+   }
+  }
+ },
+ "pairs_different": [
+  [
+   "YOLO11s-seg w24",
+   "U-Net",
+   1
+  ],
+  [
+   "YOLO11s-seg w24",
+   "SAM-2 box",
+   1
+  ],
+  [
+   "YOLO11s-seg w24",
+   "SAM-2 pts",
+   1
+  ],
+  [
+   "YOLO11n-seg w24",
+   "U-Net",
+   1
+  ],
+  [
+   "YOLO11n-seg w24",
+   "SAM-2 box",
+   1
+  ],
+  [
+   "YOLO11n-seg w24",
+   "SAM-2 pts",
+   1
+  ],
+  [
+   "YOLO11s-seg w48",
+   "U-Net",
+   1
+  ],
+  [
+   "YOLO11s-seg w48",
+   "SAM-2 box",
+   1
+  ],
+  [
+   "YOLO11s-seg w48",
+   "SAM-2 pts",
+   1
+  ],
+  [
+   "YOLO11s-seg w12",
+   "U-Net",
+   1
+  ],
+  [
+   "YOLO11s-seg w12",
+   "SAM-2 box",
+   1
+  ],
+  [
+   "YOLO11s-seg w12",
+   "SAM-2 pts",
+   1
+  ],
+  [
+   "U-Net",
+   "SAM-2 box",
+   1
+  ],
+  [
+   "U-Net",
+   "SAM-2 pts",
+   1
+  ],
+  [
+   "SAM-2 box",
+   "SAM-2 pts",
+   1
+  ]
+ ],
+ "pairwise": {
+  "Row-F1": {
+   "different:agree": 10,
+   "different:n": 15,
+   "different:navigation_only": 2,
+   "different:opposite": 3,
+   "equivalent:metric_only": 4,
+   "equivalent:n": 6,
+   "equivalent:navigation_only": 1,
+   "equivalent:opposite": 1
+  },
+  "CRDA": {
+   "different:agree": 14,
+   "different:n": 15,
+   "different:opposite": 1,
+   "equivalent:agree": 1,
+   "equivalent:metric_only": 4,
+   "equivalent:n": 6,
+   "equivalent:opposite": 1
+  },
+  "Coverage": {
+   "different:agree": 14,
+   "different:n": 15,
+   "different:opposite": 1,
+   "equivalent:agree": 1,
+   "equivalent:metric_only": 4,
+   "equivalent:n": 6,
+   "equivalent:opposite": 1
+  },
+  "Pixel IoU": {
+   "different:agree": 11,
+   "different:n": 15,
+   "different:navigation_only": 2,
+   "different:opposite": 2,
+   "equivalent:agree": 1,
+   "equivalent:metric_only": 4,
+   "equivalent:n": 6,
+   "equivalent:opposite": 1
+  }
+ },
+ "unet_all_images": {
+  "n": 500,
+  "heading": [
+   0.16505529889964896,
+   0.06132480341534592,
+   0.27254201901259556
+  ],
+  "lateral": [
+   0.003550040549864763,
+   0.0016835326485733122,
+   0.005515750915116854
+  ],
+  "strict_fail": [
+   0.026,
+   0.008,
+   0.044
+  ],
+  "mcnemar_p": 0.007197380065917969
+ },
+ "unet_common": {
+  "n": 394,
+  "heading": [
+   0.1384313491394026,
+   0.03404731247166164,
+   0.24273604253906564
+  ],
+  "lateral": [
+   0.0022072652330916015,
+   0.00044684290142097446,
+   0.0038778971310640628
+  ],
+  "strict_fail": [
+   0.026,
+   0.008,
+   0.044
+  ],
+  "mcnemar_p": 0.007197380065917969
+ },
+ "sim": {
+  "base": {
+   "YOLO11s-seg w24": {
+    "rms_cm": 2.349536834371574,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "YOLO11n-seg w24": {
+    "rms_cm": 2.315860996878938,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "YOLO11s-seg w48": {
+    "rms_cm": 2.430583611167163,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "YOLO11s-seg w12": {
+    "rms_cm": 4.0492548553464625,
+    "runs_with_departure": 30,
+    "runs": 200,
+    "departure_pct_ci": [
+     10.354952352186265,
+     20.715870366855086
+    ]
+   },
+   "U-Net": {
+    "rms_cm": 2.7629358717260053,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "SAM-2 box": {
+    "rms_cm": 15.128204896177344,
+    "runs_with_departure": 200,
+    "runs": 200,
+    "departure_pct_ci": [
+     98.17246596448638,
+     100.0
+    ]
+   },
+   "SAM-2 pts": {
+    "rms_cm": 13.488290777314113,
+    "runs_with_departure": 199,
+    "runs": 200,
+    "departure_pct_ci": [
+     97.24581015427944,
+     99.9873418972133
+    ]
+   },
+   "YOLO11s-seg w12 e100": {
+    "rms_cm": 3.7474878502896685,
+    "runs_with_departure": 20,
+    "runs": 200,
+    "departure_pct_ci": [
+     6.2159366254066075,
+     15.021278786775571
+    ]
+   },
+   "YOLO11s-seg w48 e100": {
+    "rms_cm": 2.3207816908161147,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "SAM-2 neg": {
+    "rms_cm": 27.55315052660365,
+    "runs_with_departure": 200,
+    "runs": 200,
+    "departure_pct_ci": [
+     98.17246596448638,
+     100.0
+    ]
+   },
+   "ExG+Hough (tuned)": {
+    "rms_cm": 52.09555628979816,
+    "runs_with_departure": 200,
+    "runs": 200,
+    "departure_pct_ci": [
+     98.17246596448638,
+     100.0
+    ]
+   },
+   "YOLO11s-seg w24 boxes": {
+    "rms_cm": 8.62718777038214,
+    "runs_with_departure": 142,
+    "runs": 200,
+    "departure_pct_ci": [
+     64.1812547837709,
+     77.18430106364886
+    ]
+   },
+   "Ceiling instance 24 px": {
+    "rms_cm": 0.17380671676631504,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "Ceiling semantic 24 px": {
+    "rms_cm": 0.3874658140213548,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "Ceiling boxes": {
+    "rms_cm": 8.63808155015571,
+    "runs_with_departure": 143,
+    "runs": 200,
+    "departure_pct_ci": [
+     64.70573002484602,
+     77.64456019893156
+    ]
+   }
+  },
+  "coupled_signs": {
+   "YOLO11s-seg w24": {
+    "rms_cm": 3.0687325851417766,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "YOLO11n-seg w24": {
+    "rms_cm": 3.1022806662631837,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "YOLO11s-seg w48": {
+    "rms_cm": 3.206292709456937,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "YOLO11s-seg w12": {
+    "rms_cm": 5.740275796880553,
+    "runs_with_departure": 56,
+    "runs": 200,
+    "departure_pct_ci": [
+     21.896115567003243,
+     34.76887372046081
+    ]
+   },
+   "U-Net": {
+    "rms_cm": 3.6564552755859467,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "SAM-2 box": {
+    "rms_cm": 20.169613696369794,
+    "runs_with_departure": 200,
+    "runs": 200,
+    "departure_pct_ci": [
+     98.17246596448638,
+     100.0
+    ]
+   },
+   "SAM-2 pts": {
+    "rms_cm": 16.422327414727576,
+    "runs_with_departure": 200,
+    "runs": 200,
+    "departure_pct_ci": [
+     98.17246596448638,
+     100.0
+    ]
+   },
+   "YOLO11s-seg w12 e100": {
+    "rms_cm": 4.659616159597719,
+    "runs_with_departure": 31,
+    "runs": 200,
+    "departure_pct_ci": [
+     10.780940010409653,
+     21.273764321570585
+    ]
+   },
+   "YOLO11s-seg w48 e100": {
+    "rms_cm": 3.0599101369417703,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "SAM-2 neg": {
+    "rms_cm": 39.71256757669589,
+    "runs_with_departure": 200,
+    "runs": 200,
+    "departure_pct_ci": [
+     98.17246596448638,
+     100.0
+    ]
+   },
+   "ExG+Hough (tuned)": {
+    "rms_cm": 57.03274581883303,
+    "runs_with_departure": 200,
+    "runs": 200,
+    "departure_pct_ci": [
+     98.17246596448638,
+     100.0
+    ]
+   },
+   "YOLO11s-seg w24 boxes": {
+    "rms_cm": 10.954910239753149,
+    "runs_with_departure": 187,
+    "runs": 200,
+    "departure_pct_ci": [
+     89.14127634961848,
+     96.49392913430209
+    ]
+   },
+   "Ceiling instance 24 px": {
+    "rms_cm": 0.20843806106670615,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "Ceiling semantic 24 px": {
+    "rms_cm": 0.4624401192520694,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "Ceiling boxes": {
+    "rms_cm": 10.949460902684454,
+    "runs_with_departure": 190,
+    "runs": 200,
+    "departure_pct_ci": [
+     90.99724622986486,
+     97.57658345278915
+    ]
+   }
+  },
+  "heading_x0.5": {
+   "YOLO11s-seg w24": {
+    "rms_cm": 1.4642377491404777,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "YOLO11n-seg w24": {
+    "rms_cm": 1.4500710237993975,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "YOLO11s-seg w48": {
+    "rms_cm": 1.5190835729248584,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "YOLO11s-seg w12": {
+    "rms_cm": 2.7306455934833784,
+    "runs_with_departure": 30,
+    "runs": 200,
+    "departure_pct_ci": [
+     10.354952352186265,
+     20.715870366855086
+    ]
+   },
+   "U-Net": {
+    "rms_cm": 1.7551610402134665,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "SAM-2 box": {
+    "rms_cm": 10.87547976590489,
+    "runs_with_departure": 199,
+    "runs": 200,
+    "departure_pct_ci": [
+     97.24581015427944,
+     99.9873418972133
+    ]
+   },
+   "SAM-2 pts": {
+    "rms_cm": 7.545686933076677,
+    "runs_with_departure": 145,
+    "runs": 200,
+    "departure_pct_ci": [
+     65.75745813762495,
+     78.56225847569053
+    ]
+   },
+   "YOLO11s-seg w12 e100": {
+    "rms_cm": 2.488670105754093,
+    "runs_with_departure": 20,
+    "runs": 200,
+    "departure_pct_ci": [
+     6.2159366254066075,
+     15.021278786775571
+    ]
+   },
+   "YOLO11s-seg w48 e100": {
+    "rms_cm": 1.4536510314972308,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "SAM-2 neg": {
+    "rms_cm": 20.480352927568834,
+    "runs_with_departure": 200,
+    "runs": 200,
+    "departure_pct_ci": [
+     98.17246596448638,
+     100.0
+    ]
+   },
+   "ExG+Hough (tuned)": {
+    "rms_cm": 25.8168666132152,
+    "runs_with_departure": 200,
+    "runs": 200,
+    "departure_pct_ci": [
+     98.17246596448638,
+     100.0
+    ]
+   },
+   "YOLO11s-seg w24 boxes": {
+    "rms_cm": 5.188262112805441,
+    "runs_with_departure": 35,
+    "runs": 200,
+    "departure_pct_ci": [
+     12.50244107737119,
+     23.488397063020912
+    ]
+   },
+   "Ceiling instance 24 px": {
+    "rms_cm": 0.09599431014281562,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "Ceiling semantic 24 px": {
+    "rms_cm": 0.2072931771385289,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "Ceiling boxes": {
+    "rms_cm": 5.224497442147648,
+    "runs_with_departure": 37,
+    "runs": 200,
+    "departure_pct_ci": [
+     13.372866017976165,
+     24.58634624486784
+    ]
+   }
+  },
+  "heading_x2": {
+   "YOLO11s-seg w24": {
+    "rms_cm": 4.3551825346229265,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "YOLO11n-seg w24": {
+    "rms_cm": 4.298958730063286,
+    "runs_with_departure": 1,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.012658102786701838,
+     2.754189845720563
+    ]
+   },
+   "YOLO11s-seg w48": {
+    "rms_cm": 4.5050218302568865,
+    "runs_with_departure": 1,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.012658102786701838,
+     2.754189845720563
+    ]
+   },
+   "YOLO11s-seg w12": {
+    "rms_cm": 6.918928972610071,
+    "runs_with_departure": 57,
+    "runs": 200,
+    "departure_pct_ci": [
+     22.355439801068457,
+     35.29426997515399
+    ]
+   },
+   "U-Net": {
+    "rms_cm": 5.080090634649266,
+    "runs_with_departure": 26,
+    "runs": 200,
+    "departure_pct_ci": [
+     8.670835276857527,
+     18.465233052341258
+    ]
+   },
+   "SAM-2 box": {
+    "rms_cm": 25.56645269228509,
+    "runs_with_departure": 200,
+    "runs": 200,
+    "departure_pct_ci": [
+     98.17246596448638,
+     100.0
+    ]
+   },
+   "SAM-2 pts": {
+    "rms_cm": 26.850190499797616,
+    "runs_with_departure": 200,
+    "runs": 200,
+    "departure_pct_ci": [
+     98.17246596448638,
+     100.0
+    ]
+   },
+   "YOLO11s-seg w12 e100": {
+    "rms_cm": 6.246758399403498,
+    "runs_with_departure": 51,
+    "runs": 200,
+    "departure_pct_ci": [
+     19.61408152004574,
+     32.12753966387206
+    ]
+   },
+   "YOLO11s-seg w48 e100": {
+    "rms_cm": 4.294150855144493,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "SAM-2 neg": {
+    "rms_cm": 53.758637817427854,
+    "runs_with_departure": 200,
+    "runs": 200,
+    "departure_pct_ci": [
+     98.17246596448638,
+     100.0
+    ]
+   },
+   "ExG+Hough (tuned)": {
+    "rms_cm": 311.70508028019736,
+    "runs_with_departure": 200,
+    "runs": 200,
+    "departure_pct_ci": [
+     98.17246596448638,
+     100.0
+    ]
+   },
+   "YOLO11s-seg w24 boxes": {
+    "rms_cm": 16.448089980186513,
+    "runs_with_departure": 200,
+    "runs": 200,
+    "departure_pct_ci": [
+     98.17246596448638,
+     100.0
+    ]
+   },
+   "Ceiling instance 24 px": {
+    "rms_cm": 0.33790491066468914,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "Ceiling semantic 24 px": {
+    "rms_cm": 0.7605337792123517,
+    "runs_with_departure": 0,
+    "runs": 200,
+    "departure_pct_ci": [
+     0.0,
+     1.827534035513624
+    ]
+   },
+   "Ceiling boxes": {
+    "rms_cm": 16.424765783701297,
+    "runs_with_departure": 200,
+    "runs": 200,
+    "departure_pct_ci": [
+     98.17246596448638,
+     100.0
+    ]
+   }
+  }
+ },
+ "sim_rank": {
+  "base": {
+   "7": {
+    "Row-F1": 0.5238095238095238,
+    "CRDA": 0.8095238095238096,
+    "Coverage": 0.8095238095238096,
+    "Pixel IoU": 0.6190476190476191
+   },
+   "10": {
+    "Row-F1": 0.4222222222222222,
+    "CRDA": 0.8222222222222221,
+    "Coverage": 0.7777777777777777,
+    "Pixel IoU": 0.7333333333333333
+   }
+  },
+  "coupled_signs": {
+   "7": {
+    "Row-F1": 0.6190476190476191,
+    "CRDA": 0.9047619047619049,
+    "Coverage": 0.9047619047619049,
+    "Pixel IoU": 0.7142857142857143
+   },
+   "10": {
+    "Row-F1": 0.5111111111111111,
+    "CRDA": 0.8222222222222221,
+    "Coverage": 0.7777777777777777,
+    "Pixel IoU": 0.7333333333333333
+   }
+  },
+  "heading_x0.5": {
+   "7": {
+    "Row-F1": 0.5238095238095238,
+    "CRDA": 0.8095238095238096,
+    "Coverage": 0.8095238095238096,
+    "Pixel IoU": 0.6190476190476191
+   },
+   "10": {
+    "Row-F1": 0.4222222222222222,
+    "CRDA": 0.8222222222222221,
+    "Coverage": 0.7777777777777777,
+    "Pixel IoU": 0.7333333333333333
+   }
+  },
+  "heading_x2": {
+   "7": {
+    "Row-F1": 0.4285714285714286,
+    "CRDA": 0.9047619047619049,
+    "Coverage": 0.9047619047619049,
+    "Pixel IoU": 0.7142857142857143
+   },
+   "10": {
+    "Row-F1": 0.4222222222222222,
+    "CRDA": 0.8222222222222221,
+    "Coverage": 0.7777777777777777,
+    "Pixel IoU": 0.7333333333333333
+   }
+  }
+ },
+ "wrong_row_images": {
+  "YOLO11s-seg w24": 0,
+  "YOLO11n-seg w24": 0,
+  "YOLO11s-seg w48": 0,
+  "YOLO11s-seg w12": 2,
+  "YOLO11s-seg w12 e100": 1,
+  "YOLO11s-seg w48 e100": 0,
+  "U-Net": 0
+ }
+}

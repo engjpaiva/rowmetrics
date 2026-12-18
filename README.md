@@ -38,6 +38,7 @@ scripts/nav_validity.py      equivalence, rank and pairwise agreement (Tables 10
 scripts/nav_validity2.py     strict-failure McNemar tests, margin sensitivity, 7/10-model tau (Tables 10-11)
 scripts/nav_extra.py         box representation and representation ceilings (Tables 6, 7, 10)
 scripts/nav_sim.py           closed-loop pure-pursuit simulation (Table 12, Fig. 4)
+scripts/nav_validity3.py     failure-rate intervals, full equivalence rule, Table 11 ranks and pairs, simulation variants
 scripts/min_overlap_sensitivity.py  minimum-overlap sensitivity (Section 5.6)
 results/                     JSON results used in the paper
 figures/                     Figures 1-4 and graphical abstract (Mermaid source, SVG, PNG)
@@ -80,9 +81,10 @@ python scripts/nav_validity.py
 python scripts/nav_validity2.py
 python scripts/nav_extra.py
 python scripts/nav_sim.py
+python scripts/nav_validity3.py
 ```
 
-Models were trained in Google Colab (T4) with Ultralytics 8.4.242 (seed 0,
+Models were trained in Google Colab (T4) with Ultralytics 8.4.242 (100-epoch retrains: 8.4.244; seed 0,
 deterministic) and segmentation_models_pytorch; SAM 2.1 used the Ultralytics
 checkpoint `sam2.1_b.pt`.
 
