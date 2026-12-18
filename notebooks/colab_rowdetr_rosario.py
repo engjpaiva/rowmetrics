@@ -87,7 +87,8 @@ for s in ['03', '04']:
 !du -sh {R}/*; find {R} -maxdepth 3 -type d | head -30; head -5 {R}/sequence03_gt.txt
 
 # %% B2. Pick the left-camera frames at 5 Hz and show a few
-import re, glob, matplotlib.pyplot as plt
+import os, re, glob, matplotlib.pyplot as plt
+R = '/content/rosario'
 from PIL import Image
 FR = {}
 for s in ['03', '04']:
@@ -110,7 +111,9 @@ for a, r in zip(ax.ravel(), res):
     a.imshow(r.plot()[..., ::-1]); a.axis('off')
 plt.show()
 
-# %% B4. Run the YOLO detectors on all frames (txt polygons with confidence, as for CRDLD)
+# %% B4. Run the YOLO detectors on all frames, one image at a time (txt polygons with confidence)
+import gc, torch
+from ultralytics import YOLO
 P = '/content/pred_rosario'
 for name, w in WEIGHTS.items():
     if not os.path.exists(w):
@@ -119,18 +122,21 @@ for name, w in WEIGHTS.items():
     for s in ['03', '04']:
         out = f'{P}/{name}/seq{s}'
         os.makedirs(out, exist_ok=True)
-        for r in model.predict(FR[s], imgsz=640, conf=0.25, iou=0.70, stream=True, verbose=False):
-            stem = os.path.splitext(os.path.basename(r.path))[0]
+        for path in FR[s]:
+            r = model.predict(path, imgsz=640, conf=0.25, iou=0.70, verbose=False)[0]
+            stem = os.path.splitext(os.path.basename(path))[0]
             lines = []
             if r.masks is not None:
                 for xy, c in zip(r.masks.xyn, r.boxes.conf.cpu().numpy()):
                     if len(xy) >= 3:
                         lines.append('0 ' + ' '.join(f'{v:.5f}' for v in xy.ravel()) + f' {c:.4f}')
             open(f'{out}/{stem}.txt', 'w').write('\n'.join(lines))
+    del model; gc.collect(); torch.cuda.empty_cache()
     print('done', name)
 
 # %% B5. SAM 2.1 with the three prompt types, prompted by YOLO11s-seg (24 px), as on CRDLD
 import numpy as np, cv2
+P = '/content/pred_rosario'
 from ultralytics import SAM
 sam = SAM('sam2.1_b.pt')
 yolo = YOLO(WEIGHTS['s_w24'])
