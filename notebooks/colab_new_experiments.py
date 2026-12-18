@@ -47,9 +47,12 @@ for w in (12, 48):
     model = YOLO(f'{OUT}/runs/s_w{w}_e100/weights/best.pt')
     test_imgs = sorted(glob.glob(f'/content/crdld_yolo_w{w}/test/images/*'))
     print(w, 'test images:', len(test_imgs))
-    model.predict(test_imgs, conf=0.001, save_txt=True, save_conf=True, imgsz=640, verbose=False,
-                  project='/content/pred', name=f's_w{w}_e100', exist_ok=True, stream=False)
-    m = model.val(data=f'/content/crdld_yolo_w{w}/data.yaml', split='test', imgsz=640, verbose=False)
+    # same settings as the original predictions: conf 0.25, NMS IoU 0.70 (conf=0.001 changes NMS and drops rows)
+    for _ in model.predict(source=f'/content/crdld_yolo_w{w}/test/images', imgsz=640, conf=0.25, iou=0.70,
+                           save_txt=True, save_conf=True, stream=True, verbose=False,
+                           project='/content/pred', name=f's_w{w}_e100', exist_ok=True):
+        pass
+    m = model.val(data=f'/content/crdld_yolo_w{w}/data.yaml', split='test', imgsz=640, batch=4, verbose=False)
     print(f'w{w}: box mAP50 {m.box.map50:.3f} | mask mAP50 {m.seg.map50:.3f}')
 shutil.make_archive(f'{OUT}/preds_w12_w48_e100', 'zip', '/content/pred')
 print('saved', f'{OUT}/preds_w12_w48_e100.zip')
@@ -101,7 +104,7 @@ for k, path in enumerate(test_imgs):
             pts = pos + neg
             lab = [1] * len(pos) + [0] * len(neg)
             res = sam(img, points=[pts], labels=[lab], verbose=False)[0]
-            if res.masks is None:
+            if res.masks is None or len(res.masks.data) == 0:
                 continue
             m = res.masks.data[0].cpu().numpy().astype(np.uint8)
             cnts, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)

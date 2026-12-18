@@ -30,6 +30,7 @@ from rowmetrics import local_spacing, row_level_eval, rows_from_polylines  # noq
 
 LAB = os.path.join(DATA, "crdld/labels")
 X2, X3 = os.path.join(DATA, "crdld_export2"), os.path.join(DATA, "crdld_export3")
+X4 = os.path.join(DATA, "crdld_export4")
 METHODS = {
     "YOLO11s-seg w24": (f"{X2}/s_w24/labels", "yoloseg"),
     "YOLO11n-seg w24": (f"{X2}/n_w24/labels", "yoloseg"),
@@ -38,6 +39,9 @@ METHODS = {
     "U-Net": (f"{X3}/unet", "semantic"),
     "SAM-2 box": (f"{X3}/sam2_box", "yoloseg"),
     "SAM-2 pts": (f"{X3}/sam2_pts", "yoloseg"),
+    "YOLO11s-seg w12 e100": (os.path.join(DATA, "crdld_export5/s_w12_e100/labels"), "yoloseg"),
+    "YOLO11s-seg w48 e100": (os.path.join(DATA, "crdld_export5/s_w48_e100/labels"), "yoloseg"),
+    "SAM-2 neg": (f"{X4}/sam2_neg", "yoloseg"),
     "ExG+Hough (tuned)": (os.path.join(DATA, "hough_tuned_f1"), "lines"),
 }
 

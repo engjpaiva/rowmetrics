@@ -22,11 +22,15 @@ from crdld_to_yoloseg import load_label_zips, polyline_polygon
 
 LAB = os.path.join(DATA, "crdld/labels")
 X2, X3 = Path(os.path.join(DATA, "crdld_export2")), Path(os.path.join(DATA, "crdld_export3"))
+X4 = Path(os.path.join(DATA, "crdld_export4"))
 MODELS = {  # name: (dir, format, representation, box mAP50, mask mAP50)
     "YOLO11s-seg w24": (X2 / "s_w24/labels", "yoloseg", "instance", 0.9798, 0.4899),
     "YOLO11n-seg w24": (X2 / "n_w24/labels", "yoloseg", "instance", 0.9816, 0.4572),
     "YOLO11s-seg w48": (X2 / "s_w48/labels", "yoloseg", "instance", 0.9601, 0.3763),
     "YOLO11s-seg w12": (X2 / "s_w12/labels", "yoloseg", "instance", 0.9774, 0.0563),
+    "YOLO11s-seg w12 e100": (Path(os.path.join(DATA, "crdld_export5")) / "s_w12_e100/labels", "yoloseg", "instance", None, None),
+    "YOLO11s-seg w48 e100": (Path(os.path.join(DATA, "crdld_export5")) / "s_w48_e100/labels", "yoloseg", "instance", None, None),
+    "SAM-2 (negative prompts)": (X4 / "sam2_neg", "yoloseg", "instance", None, None),
     "SAM-2 (point prompts)": (X3 / "sam2_pts", "yoloseg", "instance", None, None),
     "SAM-2 (box prompts)": (X3 / "sam2_box", "yoloseg", "instance", None, None),
     "U-Net ResNet-34": (X3 / "unet", "semantic", "semantic", None, None),
