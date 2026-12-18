@@ -15,27 +15,32 @@ from google.colab import drive
 drive.mount('/content/drive')
 
 DRIVE = '/content/drive/MyDrive'
-CRDLD_DATA = f'{DRIVE}/crdld/data'          # data/<crop>/<split>/image/*.png (CRDLD prepare_dataset.py output)
-CRDLD_LABELS = f'{DRIVE}/crdld/labels'      # labels_sb_json.zip and labels_maize_json.zip
+CRDLD_DATA = '/content/CropRowDetection/data'     # created by cell A0 (downloads CRDLD, about 3.9 GB)
+CRDLD_LABELS = '/content/CropRowDetection/labels'
 OUT = f'{DRIVE}/crdld/revision3'
-# CRDLD-trained detectors (best.pt of each run) used in Part B; fix any path marked NOT FOUND
+# CRDLD-trained detectors (best.pt of each run) used in Part B
 WEIGHTS = {
-    's_w24':      f'{DRIVE}/crdld/runs/s_w24/weights/best.pt',
-    'n_w24':      f'{DRIVE}/crdld/runs/n_w24/weights/best.pt',
-    's_w12':      f'{DRIVE}/crdld/runs/s_w12/weights/best.pt',
-    's_w48':      f'{DRIVE}/crdld/runs/s_w48/weights/best.pt',
+    's_w24':      f'{DRIVE}/sorghum/runs/yolo11s_seg_crdld/weights/best.pt',
+    'n_w24':      f'{DRIVE}/sorghum/runs/crdld_n_w24/weights/best.pt',
+    's_w12':      f'{DRIVE}/sorghum/runs/crdld_s_w12/weights/best.pt',
+    's_w48':      f'{DRIVE}/sorghum/runs/crdld_s_w48/weights/best.pt',
     's_w12_e100': f'{DRIVE}/crdld/revision/runs/s_w12_e100/weights/best.pt',
     's_w48_e100': f'{DRIVE}/crdld/revision/runs/s_w48_e100/weights/best.pt',
 }
-UNET_WEIGHTS = f'{DRIVE}/crdld/unet/best_unet.pth'   # state_dict of smp.Unet('resnet34'); leave as is if you don't have it
+UNET_WEIGHTS = f'{DRIVE}/sorghum/runs/unet_crdld_w24.pt'
 
 import os
 os.makedirs(OUT, exist_ok=True)
-for p in [CRDLD_DATA, CRDLD_LABELS, UNET_WEIGHTS, *WEIGHTS.values()]:
+for p in [UNET_WEIGHTS, *WEIGHTS.values()]:
     print('OK       ' if os.path.exists(p) else 'NOT FOUND', p)
 
 # %% [markdown]
 # ## Part A. RowDetr on CRDLD
+
+# %% A0. Download and prepare CRDLD (about 3.9 GB, 10-20 min; only needed for Part A)
+!git clone -q https://github.com/JunfengGaolab/CropRowDetection /content/CropRowDetection
+!cd /content/CropRowDetection && pip -q install -r codes/requirements-data.txt && python codes/prepare_dataset.py
+!ls /content/CropRowDetection/data/*/test/image | head -3; ls /content/CropRowDetection/labels
 
 # %% A1. Install RowDetr and rowmetrics
 !git clone -q https://github.com/r4hul77/RowDetr-v2 /content/RowDetr
@@ -190,7 +195,12 @@ if os.path.exists(UNET_WEIGHTS):
     !pip -q install segmentation-models-pytorch
     import torch, segmentation_models_pytorch as smp
     net = smp.Unet('resnet34', encoder_weights=None, classes=1)
-    sd = torch.load(UNET_WEIGHTS, map_location='cpu'); net.load_state_dict(sd.get('state_dict', sd) if isinstance(sd, dict) else sd)
+    sd = torch.load(UNET_WEIGHTS, map_location='cpu', weights_only=False)
+    if isinstance(sd, torch.nn.Module):
+        net = sd
+    else:
+        sd = sd.get('state_dict', sd.get('model', sd))
+        net.load_state_dict({k.replace('module.', ''): v for k, v in sd.items()})
     net = net.cuda().eval()
     mean, std = np.array([0.485, 0.456, 0.406]), np.array([0.229, 0.224, 0.225])
     for s in ['03', '04']:
