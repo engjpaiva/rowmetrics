@@ -27,6 +27,7 @@ annotation itself converted into each representation.
 ```
 src/rowmetrics.py            the protocol (conversion, local spacing, matching, metrics)
 tests/test_rowmetrics.py     unit test of the protocol on 10 synthetic scenarios
+tests/test_components.py     unit tests of CRDA, local spacing s(y), the scanline tracker and polylines
 scripts/eval_yolo_export.py  sorghum (UAV, YOLO boxes) evaluation
 scripts/crdld_to_yoloseg.py  CRDLD LabelMe polylines -> YOLO-seg dataset (label width option)
 scripts/eval_crdld.py        CRDLD evaluation for yoloseg | semantic | lines predictions
@@ -37,9 +38,11 @@ scripts/crda_injection.py    false-row injection and fixed-N CRDA (Table 8, Fig.
 scripts/nav_validity.py      first version of the equivalence and agreement analyses (superseded by nav_validity3/4; kept for the record)
 scripts/nav_validity2.py     strict-failure McNemar tests, margin sensitivity, 7/10-model tau (Tables 10-11)
 scripts/nav_extra.py         box representation and representation ceilings (Tables 6, 7, 10)
-scripts/nav_sim.py           closed-loop pure-pursuit simulation (Table 12, Fig. 4)
+scripts/nav_sim.py           closed-loop pure-pursuit simulation (Table 12, Fig. 5)
 scripts/nav_validity3.py     failure-rate intervals, full equivalence rule, Table 11 ranks and pairs, simulation variants
-scripts/fig5_examples.py     Fig. 5, example CRDLD images (needs the three CRDLD test images)
+scripts/fig4_agreement.py    Fig. 4, metric-navigation agreement with bootstrap intervals
+scripts/fig6_examples.py     Fig. 6, example CRDLD images (needs the three CRDLD test images)
+scripts/sam_order_check.py   SAM 2 sensitivity to the order of overlapping masks (Section 6.3)
 scripts/nav_validity4.py     own-width pixel IoU, leave-one-out and bootstrap tau differences, wrong-row counts, equivalence on all images (Section 5.7)
 scripts/nav_independent.py   navigation line fitted without the protocol (Section 5.9, Table 13)
 scripts/perimage_corr.py     within-model per-image correlations and mAP ranks (Section 5.7)
@@ -47,7 +50,7 @@ scripts/rosario_eval.py      detectors on real robot sequences, Rosario dataset 
 notebooks/colab_rosario.ipynb   Colab notebook that runs the detectors on the Rosario robot frames
 scripts/min_overlap_sensitivity.py  minimum-overlap sensitivity (Section 5.6)
 results/                     JSON results used in the paper
-figures/                     Figures 1-4 and graphical abstract (Mermaid source, SVG, PNG)
+figures/                     Figures 1-6 and graphical abstract (Mermaid source, SVG, PNG; Figs. 4 and 6 drawn by their scripts)
 data/sorghum_predictions/    YOLO11s predictions and labels for the sorghum test/valid sets
 ```
 
@@ -55,7 +58,7 @@ data/sorghum_predictions/    YOLO11s predictions and labels for the sorghum test
 
 ```bash
 pip install -r requirements.txt
-python tests/test_rowmetrics.py
+python -m pytest tests
 ```
 
 ```python

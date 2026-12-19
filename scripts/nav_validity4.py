@@ -191,7 +191,9 @@ for sname in ["7", "10"]:
             for name in PI:
                 taus[name].append(kendalltau(np.nanmean(X[name][:, s], 1), y)[0])
         y0 = -np.nanmean(H, 1) if oname == "heading" else -F.mean(1)
-        res[oname] = {}
+        res[oname] = {"tau": {name: {"tau": float(kendalltau(np.nanmean(X[name], 1), y0)[0]),
+                                     "ci95": [float(np.nanpercentile(taus[name], 2.5)), float(np.nanpercentile(taus[name], 97.5))]}
+                              for name in PI}}
         for a, b in COMPARE:
             d = np.array(taus[a]) - np.array(taus[b])
             t0 = kendalltau(np.nanmean(X[a], 1), y0)[0] - kendalltau(np.nanmean(X[b], 1), y0)[0]
@@ -228,7 +230,7 @@ for s, d in out["leave_one_out"].items():
 print("pairwise own-width IoU", out["pairwise_own_width_iou"])
 for s, d in out["tau_difference_bootstrap"].items():
     for o, r in d.items():
-        print("tau diff", s, o, {k: (round(v["diff"], 2), [round(x, 2) for x in v["ci95"]]) for k, v in r.items()})
+        print("tau diff", s, o, {k: (round(v["diff"], 2), [round(x, 2) for x in v["ci95"]]) for k, v in r.items() if k != "tau"})
 print("wrong row", {m: (v["images"], [round(x, 2) for x in v["pct_ci95"]]) for m, v in out["wrong_row"].items()})
 for m, c in out["vs_w24_all_images"].items():
     print(f"all-images {m:22s} n {c['n_both']} H {c['heading'][0]:+.3f} [{c['heading'][1]:+.3f},{c['heading'][2]:+.3f}] "

@@ -114,7 +114,7 @@ def main():
     print("  order by pixel IoU:", " > ".join(r["model"] for r in sorted(mask_models, key=lambda r: -r["pixel_iou"])))
     print("  order by Row-F1   :", " > ".join(r["model"] for r in sorted(mask_models, key=lambda r: -r["row_f1"])))
     print("  order by CRDA     :", " > ".join(r["model"] for r in sorted(mask_models, key=lambda r: -r["crda"])))
-    json.dump(table, open(os.path.join(DATA, "crdld_summary.json"), "w"), indent=1)
+    json.dump(table, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "crdld_summary.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

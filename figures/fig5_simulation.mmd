@@ -4,10 +4,11 @@ config:
     width: 900
     height: 560
   themeVariables:
+    fontFamily: "Liberation Sans, Arial, sans-serif"
     xyChart:
       plotColorPalette: "#0072B2"
 ---
 xychart-beta horizontal
-    x-axis ["Ceil-inst", "Ceil-sem", "s48 e100", "n24", "s24", "s48", "U-Net", "s12 e100", "s12", "Boxes", "SAM pts", "SAM box", "SAM neg"]
+    x-axis ["Ceil-inst (0%)", "Ceil-sem (0%)", "s48 e100 (0%)", "n24 (0%)", "s24 (0%)", "s48 (0%)", "U-Net (0%)", "s12 e100 (10%)", "s12 (15%)", "Boxes (71%)", "SAM pts (99.5%)", "SAM box (100%)", "SAM neg (100%)"]
     y-axis "RMS cross-track error (cm)" 0 --> 30
     bar [0.17, 0.39, 2.32, 2.32, 2.35, 2.43, 2.76, 3.75, 4.05, 8.63, 13.49, 15.13, 27.55]

@@ -1,4 +1,4 @@
-"""Fig. 5: example CRDLD test images with predictions, reference rows and navigation lines.
+"""Fig. 6: example CRDLD test images with predictions, reference rows and navigation lines.
 
 Usage: python fig5_examples.py <folder with the three CRDLD test images> <output png>
 The images are not redistributed here; they are in CRDLD (de Silva et al., 2024b), named
