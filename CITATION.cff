@@ -3,7 +3,7 @@ message: "If you use this software, please cite it as below."
 title: "rowmetrics: row-level evaluation of crop-row detectors"
 version: 1.4.0
 license: MIT
-date-released: "2026-12-18"
+date-released: "2026-12-19"
 doi: 10.5281/zenodo.25387303
 repository-code: "https://github.com/engjpaiva/rowmetrics"
 authors:
