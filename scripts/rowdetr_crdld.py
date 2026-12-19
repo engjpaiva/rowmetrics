@@ -104,6 +104,8 @@ def predict(a):
     os.makedirs(a.out, exist_ok=True)
     imgs = sorted(glob.glob(os.path.join(a.images, "*")))
     lam = np.linspace(0, 1, 20)
+    nf = os.path.join(a.data, "names.json")
+    names = json.load(open(nf)) if os.path.exists(nf) else {}
     for p in imgs:
         d = {"img_path": p}
         for t in pipe:
@@ -118,6 +120,7 @@ def predict(a):
             ys = np.clip(np.polyval(polys[k, 1], lam), 0, 1)
             lines.append(" ".join(f"{u:.5f} {v:.5f}" for u, v in zip(xs, ys)))
         stem = os.path.splitext(os.path.basename(p))[0]
+        stem = names.get(stem, stem)
         open(os.path.join(a.out, f"{stem}.txt"), "w").write("\n".join(lines))
     print("predicted", len(imgs), "images into", a.out)
 

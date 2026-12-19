@@ -4,7 +4,8 @@ train/val/test split as crdld_to_yoloseg.py (val = 10% of train, random.seed(0))
 Layout written (as RowDetr's RowDetectionDataset expects):
   <out>/<split>/images/<crop>__<stem>.jpg
   <out>/<split>/labels/<crop>__<stem>.json   {"img_id": ..., "labels": [{"name": "row", "x": [...], "y": [...]}]}
-x, y are pixel coordinates of the polyline vertices, densified to one point every 10 image rows.
+Dots in file names are replaced by '_d_' (RowDetr cuts names at the first dot); names.json maps
+the new names back to <crop>__<stem>. x, y are pixel coordinates of the polyline vertices, densified to one point every 10 image rows.
 """
 import argparse, json, random
 from pathlib import Path
@@ -32,7 +33,7 @@ def main(a):
     labels = load_label_zips(a.labels)
     out = Path(a.out)
     random.seed(0)
-    counts = {}
+    counts, names = {}, {}
     for (crop, split, stem), lm in sorted(labels.items()):
         img = Path(a.data) / crop / split / "image" / f"{stem}.png"
         if not img.exists():
@@ -46,12 +47,15 @@ def main(a):
             if d is None:
                 continue
             rows.append({"name": "row", "x": [float(v) for v in d[0]], "y": [float(v) for v in d[1]]})
-        name = f"{crop}__{stem}"
+        name = f"{crop}__{stem}".replace(".", "_d_")   # RowDetr cuts file names at the first dot
+        names[name] = f"{crop}__{stem}"
         (out / dst / "images").mkdir(parents=True, exist_ok=True)
         (out / dst / "labels").mkdir(parents=True, exist_ok=True)
         Image.open(img).convert("RGB").save(out / dst / "images" / f"{name}.jpg", quality=95)
         (out / dst / "labels" / f"{name}.json").write_text(json.dumps({"img_id": name, "labels": rows}))
         counts[dst] = counts.get(dst, 0) + 1
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "names.json").write_text(json.dumps(names))
     print("images per split:", counts)
 
 
