@@ -76,7 +76,8 @@ def build_cfg(data, work, epochs, batch, workers):
                                          "rule": "greater", "max_keep_ckpts": 2, "save_last": True}},
         "param_scheduler": [
             {"type": "LinearLR", "start_factor": 1e-3, "by_epoch": False, "begin": 0, "end": 60},
-            {"type": "CosineAnnealingLR", "by_epoch": True, "T_max": epochs, "eta_min": 1e-7, "begin": 5}],
+            {"type": "CosineAnnealingLR", "by_epoch": True, "T_max": epochs, "eta_min": 1e-7,
+             "begin": 5 if epochs > 5 else 0, "end": epochs}],
         "randomness": {"seed": 0},
         "resume": True,             # continue from the last checkpoint in work_dir, if any
     }
