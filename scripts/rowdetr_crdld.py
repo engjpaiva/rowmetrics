@@ -116,7 +116,14 @@ def train(a):
 def predict(a):
     cfg = Config(cfg_dict=build_cfg(a.data, a.work, a.epochs, a.batch, a.workers))
     model = MODELS.build(cfg.model)
-    load_checkpoint(model, a.ckpt, map_location="cpu")
+    # The checkpoint is one this script trained; it also stores mmengine's training log objects,
+    # which PyTorch >= 2.6 refuses with weights_only=True. Only the model weights are used.
+    ck = torch.load(a.ckpt, map_location="cpu", weights_only=False)
+    sd = ck.get("state_dict", ck)
+    missing, unexpected = model.load_state_dict(sd, strict=False)
+    print(f"loaded {len(sd)} tensors; missing {len(missing)}, unexpected {len(unexpected)}")
+    if len(missing) > 0.05 * len(sd):
+        raise RuntimeError(f"checkpoint does not match the model: {missing[:5]}")
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     model.to(dev).eval()
     pipe = [TRANSFORMS.build(t) for t in [
