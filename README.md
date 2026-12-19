@@ -42,7 +42,7 @@ scripts/nav_validity3.py     failure-rate intervals, full equivalence rule, Tabl
 scripts/nav_independent.py   navigation line fitted without the protocol (Section 5.9, Table 13)
 scripts/perimage_corr.py     within-model per-image correlations and mAP ranks (Section 5.7)
 scripts/rosario_eval.py      detectors on real robot sequences, Rosario dataset (Section 5.10, Table 14)
-scripts/crdld_to_rowdetr.py, scripts/rowdetr_crdld.py   RowDetr on CRDLD (training and prediction)
+notebooks/colab_rosario.ipynb   Colab notebook that runs the detectors on the Rosario robot frames
 scripts/min_overlap_sensitivity.py  minimum-overlap sensitivity (Section 5.6)
 results/                     JSON results used in the paper
 figures/                     Figures 1-4 and graphical abstract (Mermaid source, SVG, PNG)

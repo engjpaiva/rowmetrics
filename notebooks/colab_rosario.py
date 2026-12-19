@@ -1,22 +1,18 @@
 # %% [markdown]
-# # Revision 3: RowDetr on CRDLD and detectors on real robot sequences (Rosario dataset)
+# # Detectors trained on CRDLD, run on real robot sequences (Rosario dataset)
 #
-# Part A trains RowDetr (Cheppally and Sharda, 2025) on CRDLD and predicts the 500 test images.
-# Part B runs the CRDLD-trained detectors on real sequences recorded by a weeding robot in a
-# soybean field (Rosario dataset; Pire et al., 2019), whose GPS-RTK trajectory gives the
-# robot's true heading.
+# Runs the CRDLD-trained detectors on real sequences recorded by a weeding robot in a soybean
+# field (Rosario dataset; Pire et al., 2019), whose GPS-RTK trajectory gives the robot's true
+# heading. The saved zip is analysed by scripts/rosario_eval.py (Section 5.10, Table 14).
 #
-# Runtime > Change runtime type > T4 (or better) GPU. Run the cells in order. Each part ends by
-# saving a zip in Google Drive; upload the zips to the chat. Part A's training is long (about
-# 2 to 4 hours on a T4); it saves checkpoints to Drive, so it can resume after a disconnect.
+# Runtime > Change runtime type > T4 (or better) GPU. Run the cells in order; the last cell saves
+# preds_rosario.zip in Google Drive.
 
 # %% 0. Setup: paths (EDIT THESE to where your files are in Drive)
 from google.colab import drive
 drive.mount('/content/drive')
 
 DRIVE = '/content/drive/MyDrive'
-CRDLD_DATA = '/content/CropRowDetection/data'     # created by cell A0 (downloads CRDLD, about 3.9 GB)
-CRDLD_LABELS = '/content/CropRowDetection/labels'
 OUT = f'{DRIVE}/crdld/revision3'
 # CRDLD-trained detectors (best.pt of each run) used in Part B
 WEIGHTS = {
@@ -35,43 +31,7 @@ for p in [UNET_WEIGHTS, *WEIGHTS.values()]:
     print('OK       ' if os.path.exists(p) else 'NOT FOUND', p)
 
 # %% [markdown]
-# ## Part A. RowDetr on CRDLD
-
-# %% A0. Download and prepare CRDLD (about 3.9 GB, 10-20 min; only needed for Part A)
-!git clone -q https://github.com/JunfengGaolab/CropRowDetection /content/CropRowDetection
-!cd /content/CropRowDetection && pip -q install -r codes/requirements-data.txt && python codes/prepare_dataset.py
-!ls /content/CropRowDetection/data/*/test/image | head -3; ls /content/CropRowDetection/labels
-
-# %% A1. Install RowDetr and rowmetrics
-!git clone -q https://github.com/r4hul77/RowDetr-v2 /content/RowDetr
-!git clone -q https://github.com/engjpaiva/rowmetrics /content/rowmetrics
-!pip -q install mmengine mmcv-lite timm "kornia<0.8.3" sortedcontainers tensorboard
-import torch, mmengine; print('torch', torch.__version__, '| cuda', torch.cuda.is_available(), '| mmengine', mmengine.__version__)
-
-# %% A2. Convert CRDLD to the RowDetr layout (same train/val/test split as the YOLO models)
-!cd /content/rowmetrics/scripts && python crdld_to_rowdetr.py --data {CRDLD_DATA} --labels {CRDLD_LABELS} --out /content/crdld_rowdetr
-!ls /content/crdld_rowdetr/test/images | wc -l
-
-# %% A3. Smoke test: 1 epoch (a few minutes). If this fails, copy the last 30 lines of the error to the chat.
-!cd /content/RowDetr && PYTHONPATH=/content/RowDetr python /content/rowmetrics/scripts/rowdetr_crdld.py train \
-    --data /content/crdld_rowdetr --work /content/rowdetr_smoke --epochs 1 --batch 8 --workers 2 2>&1 | tail -30
-
-# %% A4. Full training: 100 epochs, checkpoints in Drive (re-run this cell after a disconnect: it resumes)
-WORK = f'{OUT}/rowdetr_work'
-!cd /content/RowDetr && PYTHONPATH=/content/RowDetr python /content/rowmetrics/scripts/rowdetr_crdld.py train \
-    --data /content/crdld_rowdetr --work {WORK} --epochs 100 --batch 16 --workers 2 2>&1 | grep -E "Epoch\(val\)|Saving|best|Error|error" | tail -40
-
-# %% A5. Predict the 500 test images with the best checkpoint and save to Drive
-import glob, shutil
-ckpts = sorted(glob.glob(f'{WORK}/best_*.pth')) or sorted(glob.glob(f'{WORK}/epoch_*.pth'))
-print('checkpoint:', ckpts[-1])
-!cd /content/RowDetr && PYTHONPATH=/content/RowDetr python /content/rowmetrics/scripts/rowdetr_crdld.py predict \
-    --data /content/crdld_rowdetr --work {WORK} --ckpt "{ckpts[-1]}" --out /content/pred_rowdetr
-shutil.make_archive(f'{OUT}/preds_rowdetr', 'zip', '/content/pred_rowdetr')
-print('saved', f'{OUT}/preds_rowdetr.zip')
-
-# %% [markdown]
-# ## Part B. Detectors on real robot sequences (Rosario dataset)
+# ## Detectors on real robot sequences (Rosario dataset)
 # Sequences 03 and 04 (about 6 minutes, 320 m). Frames are taken at 5 Hz (every 3rd image of the
 # 15 Hz left camera).
 
@@ -223,17 +183,7 @@ if os.path.exists(UNET_WEIGHTS):
 else:
     print('U-Net weights not found: skipped')
 
-# %% B7. RowDetr on the robot frames (after Part A)
-for s in ['03', '04']:
-    tmp = f'/content/rosario_frames_{s}'
-    os.makedirs(tmp, exist_ok=True)
-    for p in FR[s]:
-        dst = f'{tmp}/{os.path.basename(p)}'
-        if not os.path.exists(dst): os.symlink(p, dst)
-    !cd /content/RowDetr && PYTHONPATH=/content/RowDetr python /content/rowmetrics/scripts/rowdetr_crdld.py predict \
-        --data /content/crdld_rowdetr --work {WORK} --ckpt "{ckpts[-1]}" --images {tmp} --out {P}/rowdetr/seq{s}
-
-# %% B8. Save everything for the analysis: predictions, frame list, ground truth, calibration
+# %% B7. Save everything for the analysis: predictions, frame list, ground truth, calibration
 import json, shutil, os
 R, P = '/content/rosario', '/content/pred_rosario'
 json.dump({s: [os.path.basename(p) for p in FR[s]] for s in FR}, open(f'{P}/frames.json', 'w'))

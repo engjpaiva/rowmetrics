@@ -2,7 +2,7 @@
 
 Pire et al. (2019) recorded a weeding robot driving along soybean rows with a forward-looking
 ZED camera (672 x 376 px) and GPS-RTK ground truth. The predictions were produced with
-notebooks/colab_rowdetr_rosario.py (left camera, every third frame, 5 Hz). No row annotations
+notebooks/colab_rosario.py (left camera, every third frame, 5 Hz). No row annotations
 exist, so each detector is judged by how its navigation line behaves on the robot's straight
 runs, against the robot's measured heading:
 
@@ -40,8 +40,6 @@ METHODS = {"YOLO11s-seg w24": ("s_w24", "yoloseg"), "YOLO11n-seg w24": ("n_w24",
            "YOLO11s-seg w12 e100": ("s_w12_e100", "yoloseg"), "YOLO11s-seg w48 e100": ("s_w48_e100", "yoloseg"),
            "U-Net": ("unet", "semantic"), "SAM-2 box": ("sam2_box", "yoloseg"),
            "SAM-2 pts": ("sam2_pts", "yoloseg"), "SAM-2 neg": ("sam2_neg", "yoloseg")}
-if (DATA / "rowdetr").exists():
-    METHODS["RowDetr"] = ("rowdetr", "lines")
 ALIAS = {"U-Net": "U-Net ResNet-34", "SAM-2 box": "SAM-2 (box prompts)", "SAM-2 pts": "SAM-2 (point prompts)",
          "SAM-2 neg": "SAM-2 (negative prompts)"}
 
