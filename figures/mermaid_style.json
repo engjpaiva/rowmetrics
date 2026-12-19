@@ -1,0 +1,1 @@
+{"theme": "neutral", "themeVariables": {"fontFamily": "Liberation Sans, Arial, sans-serif", "fontSize": "16px", "primaryColor": "#eef3f8", "primaryBorderColor": "#4a6a8a", "lineColor": "#333333", "edgeLabelBackground": "#ffffff", "clusterBkg": "#f7f7f7", "clusterBorder": "#999999"}, "flowchart": {"htmlLabels": true, "curve": "basis", "wrappingWidth": 400}}
