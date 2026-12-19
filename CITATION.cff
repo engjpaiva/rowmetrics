@@ -4,7 +4,7 @@ title: "rowmetrics: row-level evaluation of crop-row detectors"
 version: 1.6.0
 license: MIT
 date-released: "2026-12-19"
-doi: 10.5281/zenodo.25422651
+doi: 10.5281/zenodo.25423572
 repository-code: "https://github.com/engjpaiva/rowmetrics"
 authors:
   - family-names: Paiva

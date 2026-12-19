@@ -1,6 +1,6 @@
 # rowmetrics — row-level evaluation of crop-row detectors
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25422651.svg)](https://doi.org/10.5281/zenodo.25422651)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25423572.svg)](https://doi.org/10.5281/zenodo.25423572)
 
 Code, results and figures for the manuscript *"Evaluating crop-row detectors for robot navigation:
 a representation-agnostic, row-level protocol"* (J.P. Paiva, A. Scavarda; under review).
@@ -109,4 +109,4 @@ checkpoint `sam2.1_b.pt`.
 ## Licence
 
 MIT — see `LICENSE`. Please cite the paper and this software:
-Paiva, J.P., Scavarda, A., 2026. rowmetrics: row-level evaluation of crop-row detectors (v1.5). Zenodo. https://doi.org/10.5281/zenodo.25422651
+Paiva, J.P., Scavarda, A., 2026. rowmetrics: row-level evaluation of crop-row detectors (v1.6). Zenodo. https://doi.org/10.5281/zenodo.25423572
