@@ -147,7 +147,8 @@ def predict(a):
         for k in np.nonzero(conf > a.conf)[0]:
             xs = np.clip(np.polyval(polys[k, 0], lam), 0, 1)
             ys = np.clip(np.polyval(polys[k, 1], lam), 0, 1)
-            lines.append(" ".join(f"{u:.5f} {v:.5f}" for u, v in zip(xs, ys)))
+            pts = " ".join(f"{u:.5f} {v:.5f}" for u, v in zip(xs, ys))
+            lines.append(f"{conf[k]:.4f} {pts}" if a.with_conf else pts)
         stem = os.path.splitext(os.path.basename(p))[0]
         stem = names.get(stem, stem)
         open(os.path.join(a.out, f"{stem}.txt"), "w").write("\n".join(lines))
@@ -163,6 +164,8 @@ if __name__ == "__main__":
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--ckpt")
+    ap.add_argument("--with-conf", action="store_true",
+                    help="prefix each line with its confidence (for choosing the threshold on the val split)")
     ap.add_argument("--images", help="folder of images to predict (default: <data>/test/images)")
     ap.add_argument("--out")
     ap.add_argument("--conf", type=float, default=0.5)
