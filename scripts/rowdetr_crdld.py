@@ -73,7 +73,7 @@ def build_cfg(data, work, epochs, batch, workers):
                           "paramwise_cfg": {"custom_keys": {"backbone": dict(lr_mult=0.1), "encoder": dict(lr_mult=0.1)}}},
         "work_dir": work,
         "default_hooks": {"checkpoint": {"type": "CheckpointHook", "interval": 5, "save_best": "F1 @ 10",
-                                         "rule": "greater", "max_keep_ckpts": 2, "save_last": True}},
+                                         "rule": "greater", "max_keep_ckpts": 3, "save_last": True}},
         "param_scheduler": [
             {"type": "LinearLR", "start_factor": 1e-3, "by_epoch": False, "begin": 0, "end": 60},
             {"type": "CosineAnnealingLR", "by_epoch": True, "T_max": epochs, "eta_min": 1e-7,
@@ -83,8 +83,30 @@ def build_cfg(data, work, epochs, batch, workers):
     }
 
 
+def fix_resume_pointer(work):
+    """mmengine resumes from the file named in work_dir/last_checkpoint. On Google Drive that file can
+    name a checkpoint that was never fully written (a disconnect during saving): point it at the newest
+    checkpoint that exists, or remove it."""
+    ptr = os.path.join(work, "last_checkpoint")
+    if not os.path.exists(ptr):
+        return
+    target = open(ptr).read().strip()
+    if os.path.exists(target) and os.path.getsize(target) > 0:
+        return
+    ckpts = sorted(glob.glob(os.path.join(work, "epoch_*.pth")),
+                   key=lambda f: int(os.path.basename(f)[6:-4]))
+    ckpts = [c for c in ckpts if os.path.getsize(c) > 0]
+    if ckpts:
+        open(ptr, "w").write(ckpts[-1])
+        print("resume pointer fixed:", ckpts[-1])
+    else:
+        os.remove(ptr)
+        print("no usable checkpoint: training starts from scratch")
+
+
 def train(a):
     torch.manual_seed(0)
+    fix_resume_pointer(a.work)
     cfg = Config(cfg_dict=build_cfg(a.data, a.work, a.epochs, a.batch, a.workers))
     cfg.dump(os.path.join(a.work, "rowdetr_crdld_config.py")) if os.path.isdir(a.work) else None
     Runner.from_cfg(cfg).train()
