@@ -78,6 +78,7 @@ def build_cfg(data, work, epochs, batch, workers):
             {"type": "LinearLR", "start_factor": 1e-3, "by_epoch": False, "begin": 0, "end": 60},
             {"type": "CosineAnnealingLR", "by_epoch": True, "T_max": epochs, "eta_min": 1e-7, "begin": 5}],
         "randomness": {"seed": 0},
+        "resume": True,             # continue from the last checkpoint in work_dir, if any
     }
 
 
