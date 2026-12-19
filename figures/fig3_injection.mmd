@@ -1,13 +1,14 @@
 ---
 config:
   themeVariables:
+    fontFamily: "Liberation Sans, Arial, sans-serif"
     xyChart:
       plotColorPalette: "#000000, #0072B2, #D55E00"
 ---
 xychart-beta
   title "False rows injected into YOLO11s-seg (24 px) predictions"
-  x-axis "False rows injected per image" ["0", "1", "2", "3", "5"]
+  x-axis "False rows injected per image" ["0", "1", "2", "3", "4", "5"]
   y-axis "Score" 0.4 --> 1
-  line [0.892, 0.892, 0.891, 0.891, 0.890]
-  line [0.935, 0.852, 0.782, 0.722, 0.627]
-  line [0.919, 0.770, 0.663, 0.581, 0.467]
+  line [0.892, 0.892, 0.891, 0.891, 0.891, 0.890]
+  line [0.935, 0.852, 0.782, 0.722, 0.671, 0.627]
+  line [0.919, 0.770, 0.663, 0.581, 0.518, 0.467]

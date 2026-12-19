@@ -26,19 +26,20 @@ annotation itself converted into each representation.
 
 ```
 src/rowmetrics.py            the protocol (conversion, local spacing, matching, metrics)
-tests/test_rowmetrics.py     10 synthetic unit tests
+tests/test_rowmetrics.py     unit test of the protocol on 10 synthetic scenarios
 scripts/eval_yolo_export.py  sorghum (UAV, YOLO boxes) evaluation
 scripts/crdld_to_yoloseg.py  CRDLD LabelMe polylines -> YOLO-seg dataset (label width option)
 scripts/eval_crdld.py        CRDLD evaluation for yoloseg | semantic | lines predictions
 scripts/analyze_crdld.py     method comparison, bootstrap CIs, Kendall tau
 scripts/tau_sensitivity.py   tolerance sensitivity
 scripts/nav_eval.py          downstream navigation-line validation
-scripts/crda_injection.py    false-row injection and fixed-N CRDA (Table 8, Fig. 3)
-scripts/nav_validity.py      equivalence, rank and pairwise agreement (Tables 10-11)
+scripts/crda_injection.py    false-row injection and fixed-N CRDA (Table 8, Fig. 3; results/crda_injection.json)
+scripts/nav_validity.py      first version of the equivalence and agreement analyses (superseded by nav_validity3/4; kept for the record)
 scripts/nav_validity2.py     strict-failure McNemar tests, margin sensitivity, 7/10-model tau (Tables 10-11)
 scripts/nav_extra.py         box representation and representation ceilings (Tables 6, 7, 10)
 scripts/nav_sim.py           closed-loop pure-pursuit simulation (Table 12, Fig. 4)
 scripts/nav_validity3.py     failure-rate intervals, full equivalence rule, Table 11 ranks and pairs, simulation variants
+scripts/nav_validity4.py     own-width pixel IoU, leave-one-out and bootstrap tau differences, wrong-row counts, equivalence on all images (Section 5.7)
 scripts/nav_independent.py   navigation line fitted without the protocol (Section 5.9, Table 13)
 scripts/perimage_corr.py     within-model per-image correlations and mAP ranks (Section 5.7)
 scripts/rosario_eval.py      detectors on real robot sequences, Rosario dataset (Section 5.10, Table 14)
@@ -86,6 +87,7 @@ python scripts/nav_validity2.py
 python scripts/nav_extra.py
 python scripts/nav_sim.py
 python scripts/nav_validity3.py
+python scripts/nav_validity4.py   # needs $ROWMETRICS_DATA (CRDLD predictions)
 python scripts/nav_independent.py
 python scripts/perimage_corr.py
 python scripts/rosario_eval.py

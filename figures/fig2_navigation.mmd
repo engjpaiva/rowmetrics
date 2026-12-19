@@ -8,3 +8,4 @@ flowchart LR
   E --> FL{"Lateral error > 0.5<br/>or no row?"}
   FL -- yes --> FA["Failure: wrong or no row"]
   FL -- no --> OK["Heading and lateral error<br/>enter the statistics"]
+  OK -.-> SF["Strict criterion: heading error > 5°<br/>also counts as failure"]

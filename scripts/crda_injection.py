@@ -1,7 +1,9 @@
 """Controlled test of CRDA's insensitivity to false rows, and the effect of fixing N.
 (a) Inject k false rows midway between neighbouring reference rows into YOLO11s-seg (24 px)
     predictions; (b) evaluate tuned ExG+Hough with CRDA computed on the N_ref longest
-    predicted rows only (the fixed-N setting of Vidovic et al., 2016)."""
+    predicted rows only (the fixed-N setting of Vidovic et al., 2016).
+Writes results/crda_injection.json (Section 5.5, Fig. 3, Table 8). k = 4 is computed after
+k = 0, 1, 2, 3, 5 so that the values first reported for those k are unchanged."""
 import os, sys
 DATA = os.environ.get("ROWMETRICS_DATA", "data")
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
@@ -28,7 +30,7 @@ def midrows(ref, k):
     return out
 
 res = {}
-for k in [0, 1, 2, 3, 5]:
+for k in [0, 1, 2, 3, 5, 4]:
     tp = fp = fn = 0; crda = []
     for (crop, _, stem), lm in sorted(labels.items()):
         W, H = lm["imageWidth"], lm["imageHeight"]
@@ -42,6 +44,7 @@ for k in [0, 1, 2, 3, 5]:
 
 # fixed-N CRDA for Hough
 from pathlib import Path
+fixedn = {}
 for name, d in [("Hough generic", os.path.join(DATA, "crdld_export3/hough")), ("Hough tuned", os.path.join(DATA, "hough_tuned_f1"))]:
     free, fixed = [], []
     for (crop, _, stem), lm in sorted(labels.items()):
@@ -53,3 +56,6 @@ for name, d in [("Hough generic", os.path.join(DATA, "crdld_export3/hough")), ("
         keep = sorted(pred, key=len, reverse=True)[:len(ref)]
         fixed.append(row_level_eval(keep, ref)["crda"])
     print(f"{name}: CRDA free-N {np.mean(free):.3f}  fixed-N (N_ref longest) {np.mean(fixed):.3f}")
+    fixedn[name] = {"crda_free_n": float(np.mean(free)), "crda_fixed_n": float(np.mean(fixed))}
+json.dump({"injection": {str(k): res[k] for k in sorted(res)}, "hough_fixed_n": fixedn},
+          open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "crda_injection.json"), "w"), indent=1)

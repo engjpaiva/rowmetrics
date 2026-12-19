@@ -1,5 +1,5 @@
 flowchart LR
   A["Crop-row<br/>detector<br/><br/>boxes<br/>masks<br/>lines"] --> B["Conventional metrics<br/>box mAP<br/>mask mAP<br/>pixel IoU"]
-  A --> C["Row-level protocol<br/>centrelines, local spacing s(y)<br/>one-to-one matching<br/><br/>Row-F1 · CRDA · coverage<br/>failure rate · ceilings"]
-  B -. "whole-row boxes:<br/>mAP50 0.98, row-F1 0.24<br/>mask mAP follows<br/>label width" .-> N["Robot<br/>navigation<br/><br/>line error<br/>simulated<br/>row following"]
-  C == "CRDA & coverage<br/>agree most;<br/>failure rate flags<br/>wrong rows" ==> N
+  A --> C["Row-level protocol<br/>centrelines, local spacing s(y)<br/>one-to-one matching<br/><br/>Row-F1 · CRDA · coverage<br/>split · merge · ceilings"]
+  B -. "whole-row boxes:<br/>mAP50 0.98, row-F1 0.24<br/>mask mAP follows<br/>label width" .-> N["Robot<br/>navigation<br/><br/>line error<br/>simulated<br/>row following<br/>robot sequences"]
+  C == "CRDA & coverage<br/>agree most;<br/>failure rates flag<br/>wrong rows" ==> N
