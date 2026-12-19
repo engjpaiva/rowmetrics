@@ -39,6 +39,7 @@ scripts/nav_validity2.py     strict-failure McNemar tests, margin sensitivity, 7
 scripts/nav_extra.py         box representation and representation ceilings (Tables 6, 7, 10)
 scripts/nav_sim.py           closed-loop pure-pursuit simulation (Table 12, Fig. 4)
 scripts/nav_validity3.py     failure-rate intervals, full equivalence rule, Table 11 ranks and pairs, simulation variants
+scripts/fig5_examples.py     Fig. 5, example CRDLD images (needs the three CRDLD test images)
 scripts/nav_validity4.py     own-width pixel IoU, leave-one-out and bootstrap tau differences, wrong-row counts, equivalence on all images (Section 5.7)
 scripts/nav_independent.py   navigation line fitted without the protocol (Section 5.9, Table 13)
 scripts/perimage_corr.py     within-model per-image correlations and mAP ranks (Section 5.7)
