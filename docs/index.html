@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rowmetrics</title>
+<meta name="claude:search" content="Project page for rowmetrics, an open-source Python package that evaluates crop-row detectors row by row instead of box by box. It explains the protocol, shows install and usage code with copy buttons, input formats, metrics, benchmark results on the CRDLD dataset and how to cite. Software landing page in sky blue, white and orange, like a documentation homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6eef8);--mute:light-dark(#4a5d75,#9fb2c9);--sky:#4fb3e8;--skyd:light-dark(#e8f5fd,#11243a);--or:#ff7a1a;--line:light-dark(#d7e3ee,#22374f);--code:light-dark(#0f1f33,#07111d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h2{font-size:clamp(26px,3.4vw,38px)}h3{font-size:19px}
+p{max-width:68ch;margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+code,pre{font-family:"JetBrains Mono",ui-monospace,monospace}
+code{overflow-wrap:anywhere;font-size:.92em}
+button{font:inherit;min-height:44px;border-radius:10px;cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--sky);color:#10223a}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,44px);align-items:center}
+header h1{font-size:clamp(40px,6vw,64px);margin-bottom:.2em}
+header .tag{font:600 clamp(22px,2.6vw,30px)/1.2 Outfit,sans-serif;margin:0 0 .8em;max-width:22ch}
+header p{color:#10223a}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 10px}
+.btns a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;text-decoration:none;font-weight:600}
+.btns .p{background:#10223a;color:#fff}.btns .s{background:#fff;color:#10223a}
+.meta{font-size:14px;color:#1c3a5c;margin:0}
+header figure{margin:0;background:#fff;border-radius:16px;padding:10px;box-shadow:0 18px 40px -20px rgba(16,34,58,.5)}
+header img{width:100%;height:auto;display:block;border-radius:10px}
+header figcaption{font-size:13px;color:#4a5d75;padding:8px 4px 2px}
+nav.scroll{display:flex;gap:6px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{flex:none;text-decoration:none;padding:6px 12px;border-radius:999px;font-size:14px;border:1px solid var(--line)}
+@media(max-width:860px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band">
+<div class="wrap">
+<div>
+<h1>rowmetrics</h1>
+<p class="tag">Evaluate crop-row detectors row by row, the way a robot uses them.</p>
+<p>An open-source Python package that turns the output of any crop-row detector, whether boxes, instance masks, semantic masks or polylines, into row centrelines and scores them against the annotated rows. It reports what object-detection metrics miss: whether each row was found, how far its centreline is from the true one, and when a detector merges, splits or invents rows.</p>
+<div class="btns">
+<a class="p" href="https://github.com/engjpaiva/rowmetrics">Code on GitHub</a>
+<a class="s" href="https://doi.org/10.5281/zenodo.25423572">Archived release (DOI)</a>
+</div>
+<p class="meta">Python 3.12 · NumPy, SciPy, Pillow · MIT licence · version 1.6</p>
+</div>
+<figure>
+<img src="examples.jpg" alt="Six crop-row test images with reference rows, predicted rows and navigation lines drawn on top" width="1400" height="1341">
+<figcaption>Predicted rows (yellow) and navigation lines (red) against the reference (white, green) on CRDLD test images (de Silva et al., 2024). Panel f: a model with row-level F1 of 0.89 that follows the wrong row.</figcaption>
+</figure>
+</div>
+</header>
+<nav class="scroll" aria-label="Sections">
+<a href="#why">Why</a><a href="#how">How it works</a><a href="#start">Quick start</a><a href="#formats">Input formats</a><a href="#metrics">Metrics</a><a href="#bench">Benchmark</a><a href="#repro">Reproduce the paper</a><a href="#cite">Cite</a>
+</nav>
+
+<style>
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,3vw,48px);align-items:start}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.figs div{border-top:4px solid var(--sky);padding-top:8px}
+.figs div.o{border-color:var(--or)}
+.figs b{display:block;font:700 clamp(32px,4vw,44px)/1.05 Outfit,sans-serif}
+.figs span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.figs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="why">
+<div class="wrap why">
+<div>
+<h2>A high mAP does not mean the robot stays in its row</h2>
+<p>Row detectors are usually compared with box or mask mAP. A robot, however, steers along a line. On the CRDLD dataset, whole-row boxes from a model with box mAP50 of 0.98 could not follow rows seen in perspective, and a simulated robot driven by them left its row in most runs.</p>
+</div>
+<div class="figs">
+<div><b>0.98</b><span>box mAP50 of whole-row boxes</span></div>
+<div><b>0.24</b><span>row-level F1 of the same boxes</span></div>
+<div class="o"><b>71%</b><span>simulated runs in which the robot left its row</span></div>
+</div>
+</div>
+</section>
+
+<style>
+#how{background:var(--skyd)}
+.flow{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:f}
+.flow li{counter-increment:f;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.flow li::before{content:"Step " counter(f);display:block;font:600 14px Outfit,sans-serif;color:var(--or);margin-bottom:4px}
+.flow h3{margin:0 0 .3em}.flow p{font-size:15px;margin:0}
+.flow svg{width:100%;height:auto;display:block;margin:8px 0;border-radius:8px}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.flow{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="how">
+<div class="wrap">
+<h2>Four steps, the same for every kind of detector</h2>
+<ol class="flow" id="flow"></ol>
+</div>
+</section>
+
+<style>
+.code{position:relative;background:var(--code);color:#e6eef8;border-radius:14px;margin:10px 0 18px}
+.code pre{margin:0;padding:46px 18px 16px;overflow-x:auto;font-size:14px;line-height:1.55}
+.code button{position:absolute;top:8px;right:8px;background:#22374f;color:#fff;border:0;padding:0 14px;min-height:36px;font-size:14px}
+.code .c{color:#8fb3d6}.code .k{color:#ffb27a}.code .s{color:#9fe0b0}
+.out{font-size:14px;color:var(--mute);margin-top:-8px}
+.start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:900px){.start{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="start">
+<div class="wrap">
+<h2>Quick start</h2>
+<div class="start">
+<div>
+<h3>Install and test</h3>
+<div class="code"><button data-c="c1">Copy</button><pre id="c1">git clone https://github.com/engjpaiva/rowmetrics
+cd rowmetrics
+pip install -r requirements.txt
+python -m pytest tests</pre></div>
+<h3>Score a folder of CRDLD predictions</h3>
+<div class="code"><button data-c="c3">Copy</button><pre id="c3">python scripts/eval_crdld.py preds/ labels/ --format semantic
+# --format yoloseg | semantic | lines   --tau 0.25   --conf 0.25</pre></div>
+<p class="out">Prints Row-F1 with precision and recall, CRDA, CLD, coverage, split and merge rates, and row-count error for each crop and for the whole set.</p>
+</div>
+<div>
+<h3>Use it in your own code</h3>
+<div class="code"><button data-c="c2">Copy</button><pre id="c2"><span class="k">import</span> sys; sys.path.insert(0, <span class="s">"src"</span>)
+<span class="k">import</span> numpy <span class="k">as</span> np
+<span class="k">from</span> rowmetrics <span class="k">import</span> rows_from_polylines, rows_from_semantic_mask, row_level_eval
+
+<span class="c"># reference: three annotated rows converging towards the horizon (pixels)</span>
+lines = [np.array([[300, 0], [x, 479]]) <span class="k">for</span> x <span class="k">in</span> (140, 320, 500)]
+ref = rows_from_polylines(lines)
+
+<span class="c"># prediction: a semantic mask, here the same rows shifted 6 px and 14 px wide</span>
+mask = np.zeros((480, 640), bool)
+<span class="k">for</span> r <span class="k">in</span> ref:
+    <span class="k">for</span> y, x <span class="k">in</span> zip(r.y, r.x):
+        mask[y, int(x) - 1:int(x) + 13] = True
+
+pred = rows_from_semantic_mask(mask)
+m = row_level_eval(pred, ref, tau=0.25)    <span class="c"># distances scaled by the local spacing s(y)</span>
+print(f<span class="s">"Row-F1 {m['row_f1']:.3f}  CRDA {m['crda']:.3f}  coverage {m['coverage']:.3f}"</span>)</pre></div>
+<p class="out">Output: <code>Row-F1 1.000  CRDA 0.790  coverage 0.889</code>. Every row is found, but the 6-px shift costs CRDA near the horizon, where rows are only a few pixels apart, and the bands merge at the top, which costs coverage.</p>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+#formats{background:var(--skyd)}
+table{border-collapse:collapse;width:100%;background:var(--bg);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Outfit,sans-serif;font-weight:600;font-size:15px;background:light-dark(#f1f8fd,#0f2135)}
+td{font-size:15px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hi td{background:light-dark(#fff3ea,#2a1a0e)}
+</style>
+<section class="band" id="formats">
+<div class="wrap">
+<h2>Whatever your detector outputs</h2>
+<p>Each representation has its own conversion to centrelines. Coordinates are in pixels in the Python API; the command-line evaluator reads normalised YOLO-style files and binary masks.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Detector output</th><th>Function</th><th>Command-line format</th><th>How rows are formed</th></tr></thead>
+<tbody id="fmt"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="band" id="metrics">
+<div class="wrap">
+<h2>What it reports</h2>
+<p>Rows are matched one to one with the Hungarian algorithm. A predicted row counts as found when its mean deviation from a reference row is below τ = 0.25 of the local row spacing s(y), the distance between neighbouring rows at that height of the image. Using s(y) instead of one spacing per image matters in perspective: with a single spacing, 25% of the rows were split by mistake.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Metric</th><th>What it tells you</th></tr></thead>
+<tbody id="met"></tbody>
+</table></div>
+<p style="margin-top:14px"><b>Read CRDA with row precision.</b> Unless the number of rows is fixed, CRDA scores only the best-matching predictions, so false rows do not lower it: injecting up to five false rows per image left CRDA at 0.89 while row precision fell from 0.92 to 0.47.</p>
+</div>
+</section>
+
+<style>
+#bench{background:var(--skyd)}
+.bar{display:inline-block;height:10px;border-radius:4px;background:var(--sky);vertical-align:middle;margin-right:6px}
+.bar.o{background:var(--or)}
+</style>
+<section class="band" id="bench">
+<div class="wrap">
+<h2>Benchmark on CRDLD: report failures, not only averages</h2>
+<p>500 ground-level test images of sugar beet and maize. Navigation columns come from a line fitted to the central row and from a pure-pursuit robot simulated over 200 runs of 100 m. Two models with nearly the same averages differ sharply in how often the robot leaves its row; use these values to place a new detector.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Method</th><th>Row-F1</th><th>CRDA</th><th>Coverage</th><th>Strict failures</th><th>Runs leaving the row</th></tr></thead>
+<tbody id="bt"></tbody>
+</table></div>
+<p class="out" style="margin-top:10px">Strict failure: wrong or no central row, or heading error above 5°, as a share of the 500 images. Full tables, intervals and the other models are in the paper and in <code>results/</code>.</p>
+</div>
+</section>
+
+<style>
+.repro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.repro ul{margin:0;padding-left:20px}.repro li{margin-bottom:6px}
+@media(max-width:860px){.repro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="repro">
+<div class="wrap repro">
+<div>
+<h2>Every number in the paper has a script</h2>
+<p>The repository holds the evaluation scripts, the per-image results as JSON and the figures. Each table of the paper maps to one script, listed in the README; analyses that need the model predictions read them from the folder in <code>ROWMETRICS_DATA</code>.</p>
+<ul>
+<li>Predictions of all methods on the CRDLD test set: <a href="https://doi.org/10.5281/zenodo.25389982">Zenodo, v2.0</a></li>
+<li>CRDLD annotations: <a href="https://github.com/JunfengGaolab/CropRowDetection">JunfengGaolab/CropRowDetection</a></li>
+<li>Unit tests on synthetic fields (perfect rows, fragments, duplicates, offsets, partial and merged rows, broken masks) and on each component: CRDA, the local spacing s(y), the mask tracker and polylines</li>
+</ul>
+</div>
+<div>
+<h3>Reproduce the main analyses</h3>
+<div class="code"><button data-c="c4">Copy</button><pre id="c4">export ROWMETRICS_DATA=/path/to/data
+python scripts/analyze_crdld.py      # metrics and bootstrap intervals
+python scripts/nav_eval.py           # navigation-line errors
+python scripts/nav_sim.py            # closed-loop simulation
+python scripts/nav_validity3.py      # equivalence and agreement
+python scripts/nav_validity4.py      # robustness checks</pre></div>
+</div>
+</div>
+</section>
+
+<style>
+#cite{background:#10223a;color:#e6eef8}
+#cite .code{background:#0b1726}
+#cite p{color:#c9d7e6}
+footer{font-size:14px;color:var(--mute)}
+</style>
+<section class="band" id="cite">
+<div class="wrap">
+<h2>Cite</h2>
+<p>If you use rowmetrics, please cite the software. The article that describes the protocol is under review; its reference will be added here.</p>
+<div class="code"><button data-c="c5">Copy</button><pre id="c5">Paiva, J.P., 2026. rowmetrics: row-level evaluation of crop-row
+detectors (v1.6) [software]. Zenodo. https://doi.org/10.5281/zenodo.25423572</pre></div>
+<p>João Pedro Paiva, Federal Fluminense University (UFF), Brazil. ORCID <a href="https://orcid.org/0009-0009-7204-4794">0009-0009-7204-4794</a>. MIT licence.</p>
+</div>
+</section>
+<footer class="band"><div class="wrap">rowmetrics · <a href="https://github.com/engjpaiva/rowmetrics">github.com/engjpaiva/rowmetrics</a></div></footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vx = 80, top = 8, bot = 82;
+const xr = (k, y) => vx + ((k - 2) * 30) * ((y - top) / (bot - top));
+const ico = [
+  () => [0,1,2,3,4].map(k => `<rect x="${Math.min(xr(k,top),xr(k,bot))-2}" y="${top}" width="${Math.abs(xr(k,bot)-xr(k,top))+4}" height="${bot-top}" fill="none" stroke="#4fb3e8" stroke-width="1.6"/>`).join(''),
+  () => [0,1,2,3,4].map(k => `<polygon points="${xr(k,top)},${top} ${xr(k,bot)-6},${bot} ${xr(k,bot)+6},${bot}" fill="#4fb3e8" opacity=".75"/>`).join(''),
+  () => [0,1,2,3,4].map(k => `<line x1="${xr(k,top)}" y1="${top}" x2="${xr(k,bot)}" y2="${bot}" stroke="#ff7a1a" stroke-width="2.5"/>`).join(''),
+  () => [0,1,2,3,4].map(k => `<line x1="${xr(k,top)}" y1="${top}" x2="${xr(k,bot)}" y2="${bot}" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/><line x1="${xr(k,top)+1}" y1="${top}" x2="${xr(k,bot)+(k===4?14:4)}" y2="${bot}" stroke="#ff7a1a" stroke-width="2.5"/>`).join('')
+];
+const F = [
+  ['Read the output', 'Boxes, instance masks, a semantic mask or polylines, from any model.'],
+  ['Extract centrelines', 'Each row becomes a line with its centre and edges at every image row; boxes are grouped into rows first.'],
+  ['Scale by local spacing', 'Distances are divided by s(y), so rows near the horizon are judged as fairly as rows near the camera.'],
+  ['Match and score', 'Hungarian matching pairs each predicted row with at most one reference row; the metrics follow from the pairs.']
+];
+$('flow').innerHTML = F.map((f, i) => `<li><h3>${f[0]}</h3><svg viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" rx="8" fill="#10223a"/>${ico[i]()}</svg><p>${f[1]}</p></li>`).join('');
+
+const FMT = [
+  ['Bounding boxes', 'rows_from_boxes(boxes, gap)', 'YOLO box .txt, via scripts/eval_yolo_export.py', 'Boxes grouped by their horizontal centres; a new row starts when the gap exceeds half the row spacing.'],
+  ['Instance masks (one per row)', 'rows_from_mask(ids, instances=True)', 'yoloseg (YOLO-seg polygon .txt)', 'Centre and edges of each instance at every image row.'],
+  ['Semantic mask (all crop pixels)', 'rows_from_semantic_mask(mask)', 'semantic (binary .png)', 'Scanline tracker from the bottom of the image up, bridging short gaps.'],
+  ['Polylines or lines', 'rows_from_polylines(lines)', 'lines (one row per line of .txt)', 'Interpolated at every image row; works for line regressors and Hough pipelines.']
+];
+$('fmt').innerHTML = FMT.map(r => `<tr><td>${esc(r[0])}</td><td><code>${esc(r[1])}</code></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('');
+
+const MET = [
+  ['Row-F1 (precision, recall)', 'How many predicted rows are right and how many reference rows were found, micro-averaged over the dataset.'],
+  ['CRDA', 'Crop row detection accuracy (Vidović et al., 2016): a positional score that falls with the square of the centreline deviation, with σ = τ.'],
+  ['CLD', 'Mean centreline deviation of the matched rows, as a fraction of the spacing.'],
+  ['Coverage', 'Share of each reference row’s length that a matched prediction covers within tolerance.'],
+  ['Split and merge rates', 'Rows broken into several predictions, and predictions that span two or more rows.'],
+  ['Row-count error', 'Difference between predicted and reference row counts, relative to the reference.'],
+  ['Representation ceiling', 'The score of the reference annotation itself converted into a representation: the best any model can reach with that output type.']
+];
+$('met').innerHTML = MET.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join('');
+
+const B = [
+  ['YOLO11s-seg, 24-px labels', 0.935, 0.892, 0.921, 1.6, 0],
+  ['YOLO11n-seg, 24-px labels', 0.924, 0.881, 0.910, 2.6, 0],
+  ['YOLO11s-seg, 48-px labels', 0.927, 0.873, 0.902, 1.8, 0],
+  ['U-Net, ResNet-34 (semantic)', 0.942, 0.851, 0.862, 4.2, 0],
+  ['YOLO11s-seg, 12-px labels', 0.916, 0.804, 0.844, 2.2, 15],
+  ['Whole-row boxes of YOLO11s-seg', 0.242, 0.233, 0.185, 44.8, 71],
+  ['SAM 2, box prompts (zero-shot)', 0.294, 0.294, 0.248, 29.0, 100],
+  ['ExG + Hough (classical)', 0.273, 0.295, 0.239, 68.8, 100]
+];
+const f3 = x => x.toFixed(3);
+$('bt').innerHTML = B.map(r => `<tr class="${r[5] >= 10 ? 'hi' : ''}"><td>${esc(r[0])}</td><td class="n">${f3(r[1])}</td><td class="n">${f3(r[2])}</td><td class="n">${f3(r[3])}</td><td class="n"><span class="bar" style="width:${Math.max(2, r[4])}px"></span>${r[4].toFixed(1)}%</td><td class="n"><span class="bar o" style="width:${Math.max(2, r[5] * 0.7)}px"></span>${r[5]}%</td></tr>`).join('');
+
+document.querySelectorAll('.code button').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($(b.dataset.c).textContent); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Select and copy'; }
+  setTimeout(() => b.textContent = 'Copy', 1800);
+}));
+}
+</script>
+</body>
+</html>
